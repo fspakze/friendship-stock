@@ -38692,7 +38692,8 @@ async function huntSync(quiet) {
   const valid = items.filter(i => !i.isOrphan);
   _varianceData = valid.filter(i => i.isComplete); _variancePending = valid.filter(i => !i.isComplete);
   _csum = null;
-  const d = await csumLoad(true);
+  // 📉 ซิงก์อัตโนมัติ (ทุก 3 นาที) ใช้ข้อมูลอ้างอิงในแคช 10 นาที · กด 🔄 อัปเดตคิว = โหลดใหม่ทั้งหมด · ยอดนับ/สถานะชั้น/งาน ยังดึงสดทุกครั้ง (Ball 2026-12-01)
+  const d = await csumLoad(quiet ? 'soft' : true);
   if (!d) throw new Error(_hL('ສະຫຼຸບຂໍ້ມູນບໍ່ສຳເລັດ', 'สรุปข้อมูลไม่สำเร็จ'));
   const KINDS = ['need_ctl', 'need_bcs', 'v_skip', 'c_skip', 'cv_real'];
   const min = Number(_huntMin) || 0;
