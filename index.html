@@ -34901,6 +34901,7 @@ function renderFloorMapPage() {
       <button class="btn-refresh-map-big" onclick="loadFloorMap()" title="${T('refresh_map')}" aria-label="${T('refresh_map')}">
         ⟲
       </button>
+      ${gondolaEditAllowed() ? `<button class="btn-refresh-map-big" onclick="openBulkDeleteGondola()" title="${isLao ? 'ລົບຫຼາຍຊັ້ນ' : 'ลบหลายชั้น'}" aria-label="${isLao ? 'ລົບຫຼາຍຊັ້ນ' : 'ลบหลายชั้น'}" style="color:var(--rose-600, #e11d48);">🗑️</button>` : ''}
     </div>
     
     <!-- 🔍 Search Bar -->
@@ -36301,6 +36302,124 @@ async function executeDeleteGondola(locationCode) {
     btn.disabled = false;
   }
 }
+
+// 🗑️ ลบหลายชั้นพร้อมกัน (Ball 2026-11-30 · MALL ชั้น AT/BT/ET ไม่ใช้แล้ว 95 ชั้น) — กรองด้วยคำค้นหลายคำ (เว้นวรรค/จุลภาค) → ติ๊กเลือก → เช็คข้อมูลผูกพัน → พิมพ์จำนวนชั้นยืนยัน
+//    ลบ: Pan-O-Gram + location_master · ยอดนับเก่าคงไว้ · รอบนับที่เปิดอยู่ = ปิดสถานะชั้นที่ลบ (เหมือนลบทีละชั้น)
+let _bd = { all: [], sel: new Set(), q: '' };
+async function openBulkDeleteGondola() {
+  const isLao = lang === 'lo', L = (lo, th) => isLao ? lo : th;
+  if (!gondolaEditAllowed()) { showToast(L('ບໍ່ມີສິດ', 'ไม่มีสิทธิ์'), 'error'); return; }
+  let rows;
+  try { rows = await fetchAllQuery(() => sb.from('location_master').select('id, location_code').eq('branch_id', branch.id).order('location_code').order('id')); }
+  catch (e) { showToast('Error: ' + (e.message || e), 'error'); return; }
+  _bd = { all: [...new Set((rows || []).map(r => String(r.location_code || '').toUpperCase().trim()).filter(Boolean))].sort((a, b) => a.localeCompare(b, undefined, { numeric: true })), sel: new Set(), q: '' };
+  showModal('<h3 style="color:var(--rose-600, #e11d48);margin:0 0 4px;">🗑️ ' + L('ລົບຫຼາຍຊັ້ນ', 'ลบหลายชั้น') + ' · ' + escapeHtml(branch.code || '') + '</h3>'
+    + '<div style="font-size:11px;color:var(--slate-500);margin-bottom:8px;">' + L('ພິມຄຳຄົ້ນ (ຫຼາຍຄຳເວັ້ນວັກ ເຊັ່ນ AT BT ET) → ເລືອກທັງໝົດທີ່ສະແດງ ຫຼື ຕິກເອງ', 'พิมพ์คำค้น (หลายคำเว้นวรรค เช่น AT BT ET) → เลือกทั้งหมดที่แสดง หรือติ๊กเอง') + '</div>'
+    + '<input id="bdQ" type="text" class="form-input mono" autocomplete="off" autocapitalize="characters" placeholder="AT BT ET" oninput="bdFilter(this.value)" style="text-transform:uppercase;margin-bottom:6px;">'
+    + '<div style="display:flex;gap:6px;margin-bottom:6px;flex-wrap:wrap;">'
+    + '<button class="btn btn-secondary" style="flex:1;padding:7px;font-size:12px;" onclick="bdSelAll(true)">☑️ ' + L('ເລືອກທັງໝົດທີ່ສະແດງ', 'เลือกทั้งหมดที่แสดง') + '</button>'
+    + '<button class="btn btn-secondary" style="flex:1;padding:7px;font-size:12px;" onclick="bdSelAll(false)">⬜ ' + L('ລ້າງທີ່ເລືອກ', 'ล้างที่เลือก') + '</button></div>'
+    + '<div id="bdList" style="max-height:42vh;overflow-y:auto;border:1px solid var(--slate-200);border-radius:9px;padding:4px 8px;"></div>'
+    + '<div id="bdCount" style="font-size:12px;font-weight:800;margin:8px 0;"></div>'
+    + '<div class="action-row"><button class="btn btn-secondary" onclick="closeModal()" style="flex:1;">' + T('cancel') + '</button>'
+    + '<button class="btn btn-danger" onclick="bdNext()" style="flex:1;background:var(--rose-500);color:white;">' + L('ຕໍ່ໄປ →', 'ถัดไป →') + '</button></div>');
+  bdRender();
+}
+function _bdShown() {
+  const toks = _bd.q.toUpperCase().split(/[\s,]+/).filter(Boolean);
+  return toks.length ? _bd.all.filter(c => toks.some(t => c.includes(t))) : _bd.all;
+}
+function bdRender() {
+  const isLao = lang === 'lo';
+  const list = _bdShown(), el = document.getElementById('bdList');
+  if (el) el.innerHTML = list.length ? list.map(c => '<label style="display:flex;align-items:center;gap:8px;padding:5px 0;border-bottom:1px solid var(--slate-100);font-family:\'Space Grotesk\',monospace;font-weight:700;font-size:13px;cursor:pointer;">'
+    + '<input type="checkbox" ' + (_bd.sel.has(c) ? 'checked ' : '') + 'onchange="bdToggle(\'' + encodeURIComponent(c).replace(/'/g, '%27') + '\', this.checked)" style="width:18px;height:18px;">' + escapeHtml(c) + '</label>').join('')
+    : '<div style="text-align:center;padding:14px;color:var(--slate-500);font-size:12px;">-</div>';
+  const n = document.getElementById('bdCount');
+  if (n) n.innerHTML = (isLao ? 'ສະແດງ ' : 'แสดง ') + list.length + ' · ' + (isLao ? 'ເລືອກແລ້ວ ' : 'เลือกแล้ว ') + '<span style="color:var(--rose-600, #e11d48);">' + _bd.sel.size + '</span> ' + (isLao ? 'ຊັ້ນ' : 'ชั้น');
+}
+function bdFilter(v) { _bd.q = String(v || ''); bdRender(); }
+function bdToggle(enc, on) { const c = decodeURIComponent(enc); if (on) _bd.sel.add(c); else _bd.sel.delete(c); bdRender(); }
+function bdSelAll(on) { if (on) _bdShown().forEach(c => _bd.sel.add(c)); else _bd.sel.clear(); bdRender(); }
+async function bdNext() {
+  const isLao = lang === 'lo', L = (lo, th) => isLao ? lo : th;
+  const codes = [..._bd.sel];
+  if (!codes.length) { showToast(L('ຍັງບໍ່ໄດ້ເລືອກຊັ້ນ', 'ยังไม่ได้เลือกชั้น'), 'warning'); return; }
+  let pog = 0, cnt = 0;
+  try {
+    for (let i = 0; i < codes.length; i += 200) {
+      const part = codes.slice(i, i + 200);
+      const [a, b] = await Promise.all([
+        sb.from('pan_o_grams').select('id', { count: 'exact', head: true }).eq('branch_id', branch.id).in('location_code', part),
+        sb.from('stock_counts').select('id', { count: 'exact', head: true }).eq('branch_id', branch.id).in('location_code', part)
+      ]);
+      if (a.error) throw a.error; if (b.error) throw b.error;
+      pog += a.count || 0; cnt += b.count || 0;
+    }
+  } catch (e) { showToast('Error: ' + (e.message || e), 'error'); return; }
+  showModal('<h3 style="color:var(--rose-600, #e11d48);margin:0 0 6px;">🗑️ ' + L('ຢືນຢັນລົບ ', 'ยืนยันลบ ') + codes.length + L(' ຊັ້ນ', ' ชั้น') + ' · ' + escapeHtml(branch.code || '') + '</h3>'
+    + '<div style="background:var(--rose-100);border-left:3px solid var(--rose-500);padding:10px;border-radius:9px;margin-bottom:9px;font-size:11px;line-height:1.6;">'
+    + '<b style="color:var(--rose-600, #e11d48);">⚠️ ' + L('ການລົບນີ້ບໍ່ສາມາດກູ້ຄືນໄດ້!', 'การลบนี้ไม่สามารถกู้คืนได้!') + '</b><br>'
+    + '<div style="max-height:18vh;overflow-y:auto;font-family:monospace;margin-top:4px;">' + codes.map(escapeHtml).join(', ') + '</div></div>'
+    + ((pog || cnt) ? '<div style="background:var(--amber-100);border-left:3px solid var(--amber-500);padding:10px;border-radius:9px;margin-bottom:9px;font-size:11px;color:#92400e;line-height:1.6;">'
+      + (pog ? '📐 Planogram: <b>' + pog + '</b> ' + L('ຕຳແໜ່ງ ຈະຖືກລົບ', 'ตำแหน่ง จะถูกลบ') + '<br>' : '')
+      + (cnt ? '🔢 Stock Counts: <b>' + cnt + '</b> ' + L('ການນັບ ຈະຄົງຢູ່ (ບໍ່ລົບ)', 'การนับ จะคงอยู่ (ไม่ลบ)') : '') + '</div>'
+      : '<div style="font-size:11px;color:var(--emerald-700, #047857);margin-bottom:9px;">✅ ' + L('ບໍ່ມີ Planogram / ຍອດນັບ ຜູກຢູ່', 'ไม่มี Planogram / ยอดนับ ผูกอยู่') + '</div>')
+    + '<label class="form-label" style="color:var(--rose-500);">' + L('ພິມຈຳນວນຊັ້ນ ', 'พิมพ์จำนวนชั้น ') + '<b style="font-family:monospace;">' + codes.length + '</b> ' + L('ເພື່ອຢືນຢັນ', 'เพื่อยืนยัน') + ':</label>'
+    + '<input type="text" id="bdConfirm" class="form-input mono" inputmode="numeric" autocomplete="off" style="text-align:center;font-weight:700;border-color:var(--rose-300);margin-bottom:9px;">'
+    + '<div class="action-row"><button class="btn btn-secondary" onclick="openBulkDeleteGondolaBack()" style="flex:1;">← ' + L('ກັບ', 'กลับ') + '</button>'
+    + '<button class="btn btn-danger" id="bdGo" onclick="bdExecute()" style="flex:1;background:var(--rose-500);color:white;">🗑️ ' + L('ລົບຖາວອນ', 'ลบถาวร') + '</button></div>');
+  setTimeout(() => { const i = document.getElementById('bdConfirm'); if (i) i.focus(); }, 80);
+}
+function openBulkDeleteGondolaBack() {
+  const keep = _bd; openBulkDeleteGondola().then(() => { _bd.sel = keep.sel; _bd.q = keep.q; const q = document.getElementById('bdQ'); if (q) q.value = keep.q; bdRender(); });
+}
+async function bdExecute() {
+  const isLao = lang === 'lo', L = (lo, th) => isLao ? lo : th;
+  if (!gondolaEditAllowed()) { showToast(L('ບໍ່ມີສິດ', 'ไม่มีสิทธิ์'), 'error'); return; }
+  const codes = [..._bd.sel];
+  const typed = ((document.getElementById('bdConfirm') || {}).value || '').trim();
+  if (typed !== String(codes.length)) { showToast(L('❌ ພິມບໍ່ຖືກຕ້ອງ', '❌ พิมพ์ไม่ตรง'), 'error'); return; }
+  const btn = document.getElementById('bdGo'); if (btn) btn.disabled = true;
+  let done = 0;
+  try {
+    for (let i = 0; i < codes.length; i += 100) {
+      const part = codes.slice(i, i + 100);
+      const { error: pe } = await sb.from('pan_o_grams').delete().eq('branch_id', branch.id).in('location_code', part);
+      if (pe) throw pe;
+      const { data: del, error: le } = await sb.from('location_master').delete().eq('branch_id', branch.id).in('location_code', part).select('id');
+      if (le) throw le;
+      done += (del || []).length;
+      if (btn) btn.textContent = '⏳ ' + done + '/' + codes.length;
+    }
+    // รอบนับที่เปิดอยู่: ปิดสถานะชั้นที่ลบ (ตัวล่าสุดที่ยังไม่ปิด/ไม่เสร็จ)
+    if (session && session.id) {
+      try {
+        const gs = [];
+        for (let i = 0; i < codes.length; i += 200) {
+          const { data } = await sb.from('gondola_status').select('id, location_code, status').eq('session_id', session.id).in('location_code', codes.slice(i, i + 200)).order('id');
+          (data || []).forEach(r => gs.push(r));
+        }
+        const last = {}; gs.forEach(r => { last[r.location_code] = r; });
+        for (const r of Object.values(last)) {
+          if (r.status !== 'closed' && r.status !== 'completed')
+            await sb.rpc('reopen_gondola', { p_session_id: session.id, p_location_code: r.location_code, p_ctl_user_id: user.id, p_target_status: 'closed' });
+        }
+      } catch (e) { console.warn('[FS] bulk close status:', e); }
+    }
+    logActivity('gondola_bulk_delete', done + ' · ' + codes.slice(0, 60).join(', '));
+    _vfMaster = null;   // แคชรายชื่อชั้น
+    closeModal();
+    showToast('🗑️ ' + L('ລົບແລ້ວ ', 'ลบแล้ว ') + done + L(' ຊັ້ນ', ' ชั้น'), 'success');
+    await loadZonesAndLocations();
+    loadFloorMap();
+  } catch (e) {
+    console.error('[FS] bulk delete error:', e);
+    showToast('Error: ' + (e.message || e) + (done ? ' · ' + L('ລົບໄປແລ້ວ ', 'ลบไปแล้ว ') + done : ''), 'error');
+    if (btn) btn.disabled = false;
+  }
+}
+Object.assign(window, { openBulkDeleteGondola, bdFilter, bdToggle, bdSelAll, bdNext, bdExecute, openBulkDeleteGondolaBack });
 
 // Reset gondola to any status (สำหรับ CTL แก้ไข)
 async function wfResetTo(locCode, targetStatus) {
