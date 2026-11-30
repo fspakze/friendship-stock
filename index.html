@@ -27977,9 +27977,14 @@ async function _varProdMap(ids) {
   return _varProd.map;
 }
 
+// 🔒 กันข้อมูล 2 รอบปนกัน (Ball 2026-12-01 · MALL ขาด 1,352M ปลอม): โหลดซ้อน = ใช้ตัวล่าสุดเท่านั้น · สรุปผลรอจนรายงานโหลดเสร็จก่อน
+let _varTok = 0, _varPend = 0;   // _varPend = token ที่กำลังโหลด (0 = ว่าง)
 async function loadVarianceReport(opts) {
   const _keep = !!(opts && opts.keepCsum);
+  const _tok = ++_varTok; _varPend = _tok;
+  let _assigned = false;
   if (!session && _varianceFilter.period === 'session') {
+    _varPend = 0;
     document.getElementById('varianceList').innerHTML = `
       <div style="text-align:center;padding:40px 20px;color:var(--slate-400);">
         <div style="font-size:48px;margin-bottom:11px;">📋</div>
@@ -27993,12 +27998,14 @@ async function loadVarianceReport(opts) {
 
   try {
     const items = await computeVarianceItems();
+    if (_tok !== _varTok) return;   // มีการโหลดใหม่กว่า (สลับรอบ/ช่วงเวลา) → ทิ้งผลนี้
     // เก็บ all items (รวม orphan) ไว้ใน _varianceAllData
     // _varianceData = นับครบแล้ว (เข้า L1-L4 + ของหาย) · _variancePending = ยังนับไม่ครบทุกจุด (กัน Diff หลอก)
     _varianceAllData = items;
     const _valid = items.filter(it => !it.isOrphan);
     _varianceData = _valid.filter(it => it.isComplete);
     _variancePending = _valid.filter(it => !it.isComplete);
+    _assigned = true; _varPend = 0;
     _csum = null; if (!_keep) _csumView = null;   // 📊 ข้อมูลเปลี่ยน → สรุปผลต้องคำนวณใหม่ (keepCsum = แก้ยอดจากหน้าสรุป → อยู่หน้าเดิม)
 
     renderVarianceSummary();
@@ -28014,6 +28021,9 @@ async function loadVarianceReport(opts) {
     else if (_da && _da.indexOf('csum:') === 0) { csumOpen(_da.slice(5)); }
   } catch (e) {
     console.error('[FS] loadVarianceReport error:', e);
+    if (_tok !== _varTok) return;
+    _varPend = 0;
+    if (!_assigned) { _varianceAllData = null; _varianceData = null; _variancePending = null; _csum = null; _csumView = null; }   // โหลดไม่สำเร็จ = ไม่ให้สรุปจากข้อมูลรอบก่อน
     document.getElementById('varianceList').innerHTML = `
       <div style="text-align:center;padding:30px;color:var(--rose-500);font-size:11px;">
         ❌ ${e.message}
@@ -29567,7 +29577,26 @@ function _csumHint(r) {
 }
 
 let _csumRef = null;   // { key, at, posProds, negProds, pog, M, ST, costs, got:Set } ข้อมูลอ้างอิงทั้งสาขา (ใช้ซ้ำตอนแก้ยอด · 10 นาที)
+// สรุปผล: รอรายงานโหลดเสร็จ → คำนวณ → ถ้าข้อมูล/สาขา/รอบเปลี่ยนระหว่างคำนวณ = ทิ้งแล้วคำนวณใหม่ (กันเอา 2 รอบมาปนกัน)
+async function _varWait() {
+  const t0 = Date.now();
+  while (_varPend && Date.now() - t0 < 90000) await new Promise(r => setTimeout(r, 120));
+  return !_varPend;
+}
 async function csumLoad(force) {
+  const key = () => [branch && branch.id, _varianceFilter.period, _viewRound ? _viewRound.id : '', session ? session.id : ''].join('|');
+  for (let t = 0; t < 3; t++) {
+    if (!(await _varWait())) break;
+    const a = _varianceAllData, b = _varianceData, c = _variancePending, k = key();
+    const d = await _csumLoadOnce(t ? true : force);
+    if (!d) return null;
+    if (!_varPend && a === _varianceAllData && b === _varianceData && c === _variancePending && k === key()) return d;
+    _csum = null; _csumRef = null;
+  }
+  showToast(_csumL('ຂໍ້ມູນຍັງໂຫຼດບໍ່ແລ້ວ — ລອງໃໝ່', 'ข้อมูลยังโหลดไม่เสร็จ — ลองใหม่'), 'warning');
+  return null;
+}
+async function _csumLoadOnce(force) {
   if (_csum && !force) return _csum;
   if (_csumBusy) return null;
   if (!_varianceAllData) { showToast(_csumL('ບໍ່ມີຂໍ້ມູນ', 'ไม่มีข้อมูล'), 'warning'); return null; }
