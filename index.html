@@ -38789,11 +38789,20 @@ async function huntSetMin() {
 // ---- หน้าจอ ----
 function huntSetTab(t) { _huntTab = t; huntRender(); }
 // 💰 มูลค่าผลต่าง "ยอดใหม่" (Ball 2026-12-03) — ทุนต่อชิ้น = diff_val ÷ diff_qty ตอนเข้าคิว (ทุนเดียวกับมุมขวาบนการ์ด)
-function _huntNewVal(h) {
+function _huntNewValN(h) {   // มูลค่าผลต่างยอดใหม่ (ตัวเลข) · ไม่พบ = ยอดใหม่ 0 · ไม่มีทุน = null
   const dq = Number(h.diff_qty), dv = Number(h.diff_val);
-  if (!dq || !dv) return '';
-  const nd = Number(h.found_total) - Number(h.pos_qty);
-  const v = Math.round(nd * dv / dq);
+  if (!dq || !dv) return null;
+  const found = h.status === 'notfound' ? 0 : (Number(h.found_total) || 0);
+  return Math.round((found - Number(h.pos_qty)) * dv / dq);
+}
+// รออนุมัติ: มูลค่าผลต่างยอดใหม่ (ค่าสัมบูรณ์) มากสุดก่อน · ไม่มีทุนไว้ท้าย · เท่ากันเรียงตามมูลค่าตอนเข้าคิว
+function _huntRevSort(a) {
+  const k = h => { const v = _huntNewValN(h); return v == null ? -1 : Math.abs(v); };
+  return a.slice().sort((x, y) => (k(y) - k(x)) || (Math.abs(Number(y.diff_val) || 0) - Math.abs(Number(x.diff_val) || 0)));
+}
+function _huntNewVal(h) {
+  const v = _huntNewValN(h);
+  if (v == null) return '';
   return ' · <span style="color:' + (v < 0 ? 'var(--rose-600, #e11d48)' : (v > 0 ? 'var(--emerald-700, #047857)' : 'var(--slate-500)')) + ';">₭' + (v > 0 ? '+' : '') + _huntN(v) + '</span>';
 }
 function _huntCard(h, actions, extra) {
@@ -39087,7 +39096,7 @@ async function huntAssignSelTo(uid, encName) {
 Object.assign(window, { huntSelToggle, huntSelGroup, huntSelClear, huntSelTop, huntAssignSel, huntAssignSelTo });
 function _huntMgrHtml() {
   const R = _huntRows;
-  const rev = _huntSort(R.filter(h => h.status === 'submitted' || h.status === 'notfound'));
+  const rev = _huntRevSort(R.filter(h => h.status === 'submitted' || h.status === 'notfound'));   // 💰 เรียงตามมูลค่าผลต่างของยอดใหม่ (Ball 2026-12-03)
   let q = _huntSort(R.filter(h => h.status === 'open' || h.status === 'claimed'));
   const done = R.filter(h => h.status === 'approved' || h.status === 'closed');
   const left = q.concat(rev).reduce((s, h) => s + Math.abs(Number(h.diff_val) || 0), 0);
