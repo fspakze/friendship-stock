@@ -38788,6 +38788,14 @@ async function huntSetMin() {
 
 // ---- หน้าจอ ----
 function huntSetTab(t) { _huntTab = t; huntRender(); }
+// 💰 มูลค่าผลต่าง "ยอดใหม่" (Ball 2026-12-03) — ทุนต่อชิ้น = diff_val ÷ diff_qty ตอนเข้าคิว (ทุนเดียวกับมุมขวาบนการ์ด)
+function _huntNewVal(h) {
+  const dq = Number(h.diff_qty), dv = Number(h.diff_val);
+  if (!dq || !dv) return '';
+  const nd = Number(h.found_total) - Number(h.pos_qty);
+  const v = Math.round(nd * dv / dq);
+  return ' · <span style="color:' + (v < 0 ? 'var(--rose-600, #e11d48)' : (v > 0 ? 'var(--emerald-700, #047857)' : 'var(--slate-500)')) + ';">₭' + (v > 0 ? '+' : '') + _huntN(v) + '</span>';
+}
 function _huntCard(h, actions, extra) {
   const k = _huntKind(h.kind), neg = Number(h.diff_qty) < 0;
   const col = neg ? 'var(--rose-600, #e11d48)' : 'var(--emerald-700, #047857)';
@@ -39109,7 +39117,7 @@ function _huntMgrHtml() {
       const body = h.status === 'notfound'
         ? '<div style="font-size:12px;font-weight:800;color:var(--rose-700, #be123c);margin-top:4px;">🚫 ' + _hL('ບໍ່ພົບ ', 'ไม่พบ ') + _huntNf(h).length + _hL(' ຄົນ: ', ' คน: ') + escapeHtml(_huntNf(h).map(x => x.name).join(', ')) + '</div>'
         : who + '<div style="font-size:12px;margin-top:3px;">' + (f.length ? f.map(e => '<span style="display:inline-block;background:var(--slate-100);border-radius:6px;padding:2px 7px;margin:2px 4px 0 0;font-weight:700;font-family:\'Space Grotesk\',monospace;">📍' + escapeHtml(e.loc) + ' = ' + _huntN(e.qty) + '</span>').join('') : '<b>' + _hL('ບໍ່ເຈີເພີ່ມ (ຍອດເດີມ)', 'ไม่เจอเพิ่ม (ยอดเดิม)') + '</b>')
-          + '</div><div style="font-size:12px;font-weight:800;margin-top:3px;">' + _hL('ຍອດໃໝ່ ', 'ยอดใหม่ ') + _huntN(h.found_total) + ' · POS ' + _huntN(h.pos_qty) + ' → ' + _hL('ຕ່າງ ', 'ต่าง ') + ((Number(h.found_total) - Number(h.pos_qty)) > 0 ? '+' : '') + _huntN(Number(h.found_total) - Number(h.pos_qty)) + '</div>';
+          + '</div><div style="font-size:12px;font-weight:800;margin-top:3px;">' + _hL('ຍອດໃໝ່ ', 'ยอดใหม่ ') + _huntN(h.found_total) + ' · POS ' + _huntN(h.pos_qty) + ' → ' + _hL('ຕ່າງ ', 'ต่าง ') + ((Number(h.found_total) - Number(h.pos_qty)) > 0 ? '+' : '') + _huntN(Number(h.found_total) - Number(h.pos_qty)) + _huntNewVal(h) + '</div>';
       return _huntCard(h, _huntBtn('✅ ' + (h.status === 'notfound' ? _hL('ຢືນຢັນ 0', 'ยืนยัน 0') : _hL('ກວດ / ອະນຸມັດ', 'ตรวจ / อนุมัติ')), 'huntReview(' + h.id + ')', 'var(--emerald-600, #059669)')
         + _huntBtn('🔁 ' + _hL('ສົ່ງກັບ', 'ส่งกลับ'), 'huntSendBack(' + h.id + ')', 'white', 'var(--slate-700)', '1px solid var(--slate-300)'), body);
     }).join('');
