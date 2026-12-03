@@ -36158,6 +36158,7 @@ async function saveEditGondola() {
     
     // ถ้า code เปลี่ยน → update related tables
     let updates = [];
+    let cascadeFailed = false;
     if (newCode !== oldCode) {
       updates.push(
         sb.from('pan_o_grams').update({ location_code: newCode })
@@ -36180,17 +36181,41 @@ async function saveEditGondola() {
         sb.from('gap_scans').update({ location_code: newCode })
           .eq('branch_id', branch.id).eq('location_code', oldCode)
       );
-      
+      // ยอดนับพื้นของชั้นนี้ (location_code = "<ชั้น>-FL") — ไม่ตามชื่อใหม่ = ยอดพื้นหลุดจากชั้น
+      updates.push(
+        sb.from('stock_counts').update({ location_code: newCode + FLOOR_SUFFIX })
+          .eq('branch_id', branch.id).eq('location_code', oldCode + FLOOR_SUFFIX)
+      );
+      // สถานะรอบนับ (ทุกรอบของสาขา) — ไม่ตาม = ชั้นชื่อเก่าค้าง "กำลังนับ" ในศูนย์ควบคุม · ชั้นชื่อใหม่กลายเป็นยังไม่เปิด (MEMORY 42)
+      updates.push(
+        sb.from('gondola_status').update({ location_code: newCode })
+          .eq('branch_id', branch.id).eq('location_code', oldCode)
+      );
+      // สถานะ Pan-O-Gram ทำเสร็จ
+      updates.push(
+        sb.from('pog_progress').update({ location_code: newCode })
+          .eq('branch_id', branch.id).eq('location_code', oldCode)
+      );
+      const cascadeNames = ['pan_o_grams', 'stock_counts', 'stock_counts(gondola)', 'gap_scans(gondola)', 'gap_scans', 'stock_counts(-FL)', 'gondola_status', 'pog_progress'];
+
       const results = await Promise.allSettled(updates);
+      const failed = [];
       results.forEach((r, i) => {
         if (r.status === 'rejected' || r.value?.error) {
-          console.warn('[FS] Cascade update warning:', r);
+          console.warn('[FS] Cascade update warning:', cascadeNames[i], r);
+          failed.push(cascadeNames[i]);
         }
       });
+      if (failed.length) {
+        cascadeFailed = true;
+        // ห้ามเงียบ: ชื่อชั้นเปลี่ยนแล้วแต่บางตารางยังเป็นชื่อเก่า → ข้อมูลแตก 2 ชื่อ
+        showToast((isLao ? '⚠️ ປ່ຽນຊື່ແລ້ວ ແຕ່ບາງຂໍ້ມູນຍັງເປັນຊື່ເກົ່າ: ' : '⚠️ เปลี่ยนชื่อแล้ว แต่บางข้อมูลยังเป็นชื่อเก่า: ') + failed.join(', ') + (isLao ? ' — ແຈ້ງ Admin' : ' — แจ้ง Admin'), 'warning');
+        try { logActivity('gondola_rename_partial', oldCode + ' → ' + newCode + ' · ' + failed.join(',')); } catch (e) {}
+      }
     }
     
     closeModal();
-    showToast(`✅ ${isLao ? 'ບັນທຶກສຳເລັດ' : 'บันทึกสำเร็จ'}${newCode !== oldCode ? ` (${oldCode} → ${newCode})` : ''}`, 'success');
+    if (!cascadeFailed) showToast(`✅ ${isLao ? 'ບັນທຶກສຳເລັດ' : 'บันทึกสำเร็จ'}${newCode !== oldCode ? ` (${oldCode} → ${newCode})` : ''}`, 'success');
     
     // Reload floor map
     await loadZonesAndLocations();
