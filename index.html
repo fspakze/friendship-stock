@@ -5499,7 +5499,7 @@ const MENU_CONFIG = {
       { titleTh: 'ควบคุมการนับ', titleLo: 'ຄວບຄຸມການນັບ', items: ['scan', 'panogram', 'floormap'] },
       { titleTh: 'รายงานนับ', titleLo: 'ລາຍງານນັບ', items: ['dashboard', 'variance', 'performance', 'health', 'kpi', 'history'] },
       { titleTh: 'อัปเดตข้อมูล', titleLo: 'ອັບເດດຂໍ້ມູນ', items: ['updatehub', 'settings'] },
-      { titleTh: 'งาน', titleLo: 'ງານ', items: ['transfer'] },
+      { titleTh: 'งาน', titleLo: 'ງານ', items: ['transfer', 'stockstatus'] },
       { titleTh: 'สมาชิก', titleLo: 'ສະມາຊິກ', items: ['membership'] },
       { titleTh: 'บัญชี', titleLo: 'ບັນຊີ', items: ['_lang', '_logout'] }
     ]
@@ -5529,7 +5529,7 @@ const MENU_CONFIG = {
       { titleTh: 'ติดตามงาน SC', titleLo: 'ຕິດຕາມງານ SC', items: ['scdailylog'] },
       { titleTh: 'เอกสาร', titleLo: 'ເອກະສານ', items: ['docsign'] },
       { titleTh: 'HORECA', titleLo: 'HORECA', items: ['horeca', 'membership'] },
-      { titleTh: 'รายงาน', titleLo: 'ລາຍງານ', items: ['mgrdash', 'reorder', 'reorderhub', 'cyclecount', 'kpi', 'health', 'issuereport', 'invmovement'] },
+      { titleTh: 'รายงาน', titleLo: 'ລາຍງານ', items: ['mgrdash', 'reorder', 'reorderhub', 'stockstatus', 'cyclecount', 'kpi', 'health', 'issuereport', 'invmovement'] },
       { titleTh: 'อัปเดตข้อมูล', titleLo: 'ອັບເດດຂໍ້ມູນ', items: ['updatehub'] },
       { titleTh: 'จัดการระบบ', titleLo: 'ຈັດການລະບົບ', items: ['users'] },
       { titleTh: 'บัญชี', titleLo: 'ບັນຊີ', items: ['_lang', '_logout'] }
@@ -5549,7 +5549,7 @@ const MENU_CONFIG = {
       { titleTh: 'ประวัติ', titleLo: 'ປະຫວັດ', items: ['history'] },
       { titleTh: 'HORECA', titleLo: 'HORECA', items: ['horeca', 'membership'] },
       { titleTh: 'วิเคราะห์', titleLo: 'ວິເຄາະ', items: ['mgrdash', 'kpi', 'health'] },
-      { titleTh: 'รายงาน', titleLo: 'ລາຍງານ', items: ['reorder', 'reorderhub', 'cyclecount', 'issuereport', 'invmovement'] },
+      { titleTh: 'รายงาน', titleLo: 'ລາຍງານ', items: ['reorder', 'reorderhub', 'stockstatus', 'cyclecount', 'issuereport', 'invmovement'] },
       { titleTh: 'อัปเดตข้อมูล', titleLo: 'ອັບເດດຂໍ້ມູນ', items: ['updatehub'] },
       { titleTh: 'จัดการระบบ', titleLo: 'ຈັດການລະບົບ', items: ['users', 'onlineusers', 'accesslog', 'branchmanage', 'settings', 'menumanage', 'rolemenu', 'activitylog'] },
       { titleTh: 'บัญชี', titleLo: 'ບັນຊີ', items: ['_lang', '_logout'] }
@@ -5565,7 +5565,7 @@ const MENU_CONFIG = {
       { titleTh: 'Daily Brief', titleLo: 'Daily Brief', items: ['dailybrief', 'brieflog'] },
       { titleTh: 'ติดตามงาน SC', titleLo: 'ຕິດຕາມງານ SC', items: ['scdailylog'] },
       { titleTh: 'HORECA', titleLo: 'HORECA', items: ['horeca', 'membership'] },
-      { titleTh: 'รายงาน', titleLo: 'ລາຍງານ', items: ['mgrdash', 'reorder', 'reorderhub', 'cyclecount', 'kpi', 'health', 'issuereport', 'invmovement'] },
+      { titleTh: 'รายงาน', titleLo: 'ລາຍງານ', items: ['mgrdash', 'reorder', 'reorderhub', 'stockstatus', 'cyclecount', 'kpi', 'health', 'issuereport', 'invmovement'] },
       { titleTh: 'อัปเดตข้อมูล', titleLo: 'ອັບເດດຂໍ້ມູນ', items: ['updatehub'] },
       { titleTh: 'จัดการระบบ', titleLo: 'ຈັດການລະບົບ', items: ['users', 'onlineusers', 'accesslog', 'settings'] },
       { titleTh: 'บัญชี', titleLo: 'ບັນຊີ', items: ['_lang', '_logout'] }
@@ -5615,6 +5615,7 @@ const PAGE_META = {
   reorder: { iconSvg: '<circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/><path d="M12 8v4M10 10h4"/>', labelTh: 'แนะนำสินค้าไม่เพียงพอจำหน่าย', labelLo: 'ແນະນຳສິນຄ້າບໍ່ພຽງພໍຂາຍ', page: 'reorder' },
   reorderhub: { iconSvg: '<path d="M3 21h18M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/><path d="M9 9h.01M15 9h.01"/>', labelTh: 'สั่งรวมศูนย์', labelLo: 'ສັ່ງລວມສູນ', page: 'reorderhub' },
   calendar:   { iconSvg: '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/>', labelTh: 'ปฏิทินงาน', labelLo: 'ປະຕິທິນວຽກ', page: 'calendar', badge: 'tabCalBadge' },
+  stockstatus: { iconSvg: '<rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 17h7M17.5 14v7"/>', labelTh: 'สถานะสินค้าทุกสาขา', labelLo: 'ສະຖານະສິນຄ້າທຸກສາຂາ', page: 'stockstatus' },
   transfer:   { iconSvg: '<path d="M7 7h13l-3-3M17 17H4l3 3"/>', labelTh: 'โอนสต๊อกระหว่างสาขา', labelLo: 'ໂອນສະຕ໋ອກລະຫວ່າງສາຂາ', page: 'transfer' },
   mmorder:    { iconSvg: '<path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h4"/>', labelTh: 'สั่งสินค้า Minimart', labelLo: 'ສັ່ງສິນຄ້າ Minimart', page: 'mmorder' },
   shrinkage: { iconSvg: '<polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/>', labelTh: 'ของเสีย/สูญหาย', labelLo: 'ຂອງເສຍ/ສູນຫາຍ', page: 'shrinkage' },
@@ -6061,6 +6062,9 @@ function goPage(page) {
   } else if (page === 'calendar') {
     c.innerHTML = renderCalendarPage();
     setTimeout(() => calInitPage(), 30);
+  } else if (page === 'stockstatus') {
+    c.innerHTML = renderStockStatusPage();
+    setTimeout(() => astInit(), 30);
   } else if (page === 'transfer') {
     c.innerHTML = renderTransferPage();
     setTimeout(() => trInit(), 30);
@@ -8203,6 +8207,413 @@ function trExport() {
 window.trSetTab = trSetTab; window.trNew = trNew; window.trCreate = trCreate; window.trOpen = trOpen; window.trShowList = trShowList;
 window.trLookup = trLookup; window.trScanCam = trScanCam; window.trAdj = trAdj; window.trAdd = trAdd; window.trEditQty = trEditQty;
 window.trDelItem = trDelItem; window.trDone = trDone; window.trReopen = trReopen; window.trDelete = trDelete; window.trExport = trExport;
+
+// ==================== 🗺️ สถานะสินค้าทุกสาขา + เสนอโอน (ast*) — Ball 2026-12-02/03 ====================
+//   คำนวณสดในแอป · โหลดตอนกดเท่านั้น (≈0.6 MB gzip): products active ที่ pos≠0 ทุกสาขา + product_status ที่ยังเคลื่อนไหว
+//   สถานะตามชีต 📘 ไฟล์ Status: Over DOH>90 · Onhand 30–90 · Sale No Balance <30 · Out of Stock (0 + AVG>0) · No Stock ·
+//     Nonmove (มีของ + AVG 0 + ซื้อล่าสุด >180 วัน) · Receive 45/90/180 (มีของ + AVG 0 + เพิ่งซื้อ) · Stock − · DOH = stock×30/AVG เดือน
+//   ⚠️ last_buy เป็นค่ารวมทุกสาขา (purchase_history ไม่มีสาขา · MEMORY 30) · สาขาคลัง (TRADING-WH) ไม่มี AVG → "DC Stock"
+//   เสนอโอน = ตรรกะเดียวกับ D:\Friendship\โอนสินค้า\transfer_form.html (DC → Nonmove → Over ไป OOS → SNB → No Stock)
+//   ผล = ใบโอน TR-xxxx draft ต่อเส้นทาง (stock_transfers เดิม · ไม่ต้อง SQL) → สาขาต้นทางเปิดในหน้าโอนสต๊อก สแกน/แก้/ปิด/Export
+//   ดู = ทุกคนที่มีเมนู (จัดซื้อเปิดรายคนได้) · สร้างใบโอน = admin/scc/bcs/it
+const AST_CREATE_ROLES = ['admin', 'scc', 'bcs', 'it'];
+const AST_DEST_ORDER = ['SUPERMART', 'EXP-LUK7', 'MALL', 'MINI-THALUNG', 'MINI-THAHIN', 'MINI-SALAKHAM', 'MINI-PHONBOK', 'EXP-TRADING', 'MINI-PHONSAVANH', 'MINI-PHONSA-AT'];
+const AST_ST = {
+  dc:          { th: 'DC Stock',     c: '#0E357F', bg: '#e0e9fb' },
+  over:        { th: 'Over Stock',   c: '#d70015', bg: '#ffeceb' },
+  onhand:      { th: 'Onhand',       c: '#248a3d', bg: '#e8f8ee' },
+  sale_nobal:  { th: 'Sale No Balance', c: '#c2670a', bg: '#fff2e0' },
+  out:         { th: 'Out of Stock', c: '#4240b5', bg: '#eeeeff' },
+  nonmove:     { th: 'Nonmove',      c: '#3c3c43', bg: '#e5e5ea' },
+  recv45:      { th: 'Receive 45',   c: '#0a7d8c', bg: '#e0f6f8' },
+  recv90:      { th: 'Receive 90',   c: '#0a7d8c', bg: '#e0f6f8' },
+  recv180:     { th: 'Receive 180',  c: '#0a7d8c', bg: '#e0f6f8' },
+  stock_minus: { th: 'Stock −',      c: '#b91c1c', bg: '#fde2e2' },
+  no_stock:    { th: 'No Stock',     c: '#8e8e93', bg: '#f2f2f7' }
+};
+const AST_ST_ORDER = ['dc', 'over', 'onhand', 'sale_nobal', 'out', 'nonmove', 'recv45', 'recv90', 'recv180', 'stock_minus', 'no_stock'];
+let _ast = null;            // { at, brs:[{id,code,name,isDC,isSuper}], rows:[{bc, buyer, lastBuy, lastSale, s:{brId:{stock,avgM,st}}}], byBc }
+let _astTab = 'sum', _astBusy = false, _astPlan = null, _astNames = {}, _astCreating = false;
+let _astF = { br: '', st: '', q: '', buyer: '', page: 0, hits: null };
+let _astP = { targetDOH: 30, srcKeep: 30, nmKeep: 0, facingDOH: 15, minFacing: 3, src: null, dst: null, srcSt: ['dc', 'nonmove', 'over'], dstSt: ['out', 'sale_nobal'] };   // No Stock ปลายทาง = ปิดไว้ก่อน (เปิด = แผนบวม ~2.5 เท่า · ทดสอบ 3/12: 37,930 vs 14,326 รายการ)
+function _astL(lo, th) { return lang === 'lo' ? lo : th; }
+function _astN(v) { return (Number(v) || 0).toLocaleString('en-US', { maximumFractionDigits: 1 }); }
+function _astCanCreate() { return !!user && AST_CREATE_ROLES.includes(user.role); }
+function astStatus(stock, avgM, lastBuy, isDC, today) {
+  stock = Number(stock) || 0; avgM = Number(avgM) || 0;
+  if (stock < 0) return 'stock_minus';
+  if (isDC) return stock > 0 ? 'dc' : 'no_stock';
+  if (stock === 0) return avgM > 0 ? 'out' : 'no_stock';
+  if (avgM <= 0) {
+    const t = lastBuy ? new Date(String(lastBuy).slice(0, 10) + 'T00:00:00').getTime() : NaN;
+    const age = isFinite(t) ? Math.floor(((today || Date.now()) - t) / 86400000) : Infinity;
+    if (age <= 45) return 'recv45';
+    if (age <= 90) return 'recv90';
+    if (age <= 180) return 'recv180';
+    return 'nonmove';
+  }
+  const doh = stock * 30 / avgM;
+  if (doh > 90) return 'over';
+  if (doh < 30) return 'sale_nobal';
+  return 'onhand';
+}
+
+function renderStockStatusPage() {
+  return '<div id="astRoot" style="padding:14px 13px 90px;max-width:1100px;margin:0 auto;"></div>';
+}
+function astInit() { astRender(); }
+function _astRoot() { return document.getElementById('astRoot'); }
+
+async function astLoad() {
+  if (_astBusy) return;
+  _astBusy = true;
+  const root = _astRoot();
+  try {
+    // 🌙 คืนนับสต๊อก: โหลดหนัก (ทุกสาขา) → ถามก่อน (Spec: ห้ามกดระหว่างคืนนับ)
+    try {
+      const since = new Date(Date.now() - 3 * 3600000).toISOString();
+      const { count } = await sb.from('stock_counts').select('id', { count: 'exact', head: true }).gte('counted_at', since);
+      if (count > 0 && !confirm(_astL('⚠️ ມີການນັບສະຕ໋ອກຢູ່ (3 ຊົ່ວໂມງລ່າສຸດ ' + count + ' ແຖວ) — ໜ້ານີ້ໂຫຼດຂໍ້ມູນທຸກສາຂາ ອາດເຮັດໃຫ້ລະບົບຊ້າ. ໂຫຼດຕໍ່ບໍ?', '⚠️ มีการนับสต๊อกอยู่ (3 ชม.ล่าสุด ' + count + ' แถว) — หน้านี้โหลดข้อมูลทุกสาขา อาจทำให้ระบบช้า โหลดต่อไหม?'))) return;
+    } catch (e) {}
+    if (root) root.innerHTML = '<div style="text-align:center;padding:40px;"><div class="loader" style="margin:0 auto 10px;"></div><div style="font-size:12px;color:var(--slate-500);">' + _astL('ກຳລັງໂຫຼດຂໍ້ມູນທຸກສາຂາ...', 'กำลังโหลดข้อมูลทุกสาขา...') + '</div></div>';
+    const all = await _trBranches();
+    const brs = all.filter(b => !/^TEST/i.test(b.code || '')).map(b => ({
+      id: Number(b.id), code: b.code, name: (lang === 'lo' ? (b.name_lo || b.name_th) : (b.name_th || b.name_lo)) || b.code,
+      isDC: /TRADING-WH/i.test(b.code || ''), isSuper: b.code === 'SUPERMART', rec: b
+    }));
+    const today = new Date(); today.setHours(0, 0, 0, 0);
+    const dAgo = n => localDayKey(new Date(today.getTime() - n * 86400000));
+    const [prodLists, stRows] = await Promise.all([
+      Promise.all(brs.map(b => fetchAllQuery(() => sb.from('products').select('id, barcode, pos_qty').eq('branch_id', b.id).eq('is_active', true).neq('pos_qty', 0).order('id')))),
+      // ไม่มีขาย 1 ปี + ไม่ได้ซื้อ 180 วัน = AVG 0 + Nonmove อยู่แล้ว → ไม่ต้องดึง (ลดข้อมูล)
+      fetchAllQuery(() => sb.from('product_status').select('barcode, buyer, branch_avg, last_buy, last_sale').or('last_sale.gte.' + dAgo(365) + ',last_buy.gte.' + dAgo(180)).order('barcode'))
+    ]);
+    const byBc = {};
+    const get = bc => byBc[bc] || (byBc[bc] = { bc, buyer: '', lastBuy: '', lastSale: '', stock: {}, avg: {} });
+    brs.forEach((b, i) => (prodLists[i] || []).forEach(p => { const bc = String(p.barcode || '').trim(); if (bc) { const r = get(bc); r.stock[b.id] = (r.stock[b.id] || 0) + (Number(p.pos_qty) || 0); } }));
+    const keyOf = {};   // ชื่อคีย์ใน branch_avg ต่อสาขา (resolve ครั้งเดียวจากแถวแรกที่มี)
+    (stRows || []).forEach(s => {
+      const bc = String(s.barcode || '').trim(); if (!bc) return;
+      const av = s.branch_avg || {};
+      let any = false;
+      brs.forEach(b => {
+        if (b.isDC) return;
+        if (keyOf[b.id] === undefined && Object.keys(av).length) { const k = psBranchKeyFor(av, b.rec); keyOf[b.id] = (k != null && Object.prototype.hasOwnProperty.call(av, k)) ? k : null; }
+        const k = keyOf[b.id]; const v = k ? Number(av[k]) : 0;
+        if (isFinite(v) && v > 0) { any = true; get(bc).avg[b.id] = v; }
+      });
+      if (any || byBc[bc]) { const r = get(bc); r.buyer = s.buyer || ''; r.lastBuy = s.last_buy || ''; r.lastSale = s.last_sale || ''; }
+    });
+    const T = today.getTime();
+    const rows = Object.values(byBc);
+    rows.forEach(r => { r.st = {}; brs.forEach(b => { r.st[b.id] = astStatus(r.stock[b.id] || 0, b.isDC ? 0 : (r.avg[b.id] || 0), r.lastBuy, b.isDC, T); }); });
+    _ast = { at: Date.now(), brs, rows, byBc, missKey: brs.filter(b => !b.isDC && !keyOf[b.id]).map(b => b.code) };
+    _astPlan = null;
+    if (!_astP.src) _astP.src = brs.map(b => b.id);
+    if (!_astP.dst) _astP.dst = brs.filter(b => !b.isDC).map(b => b.id);
+    logActivity('stockstatus_load', rows.length + ' SKU · ' + brs.length + ' branches');
+  } catch (e) {
+    log('ast load error', e);
+    showToast('Error: ' + (e.message || e), 'error');
+  } finally {
+    _astBusy = false;
+    astRender();
+  }
+}
+
+function astSetTab(k) { _astTab = k; astRender(); }
+function astRender() {
+  const root = _astRoot(); if (!root) return;
+  const tab = (k, t) => '<button onclick="astSetTab(\'' + k + '\')" style="flex:1;padding:9px;border-radius:9px;font-size:12px;font-weight:800;cursor:pointer;border:1px solid var(--slate-300);background:' + (_astTab === k ? 'var(--fs-blue, #0E357F)' : 'white') + ';color:' + (_astTab === k ? 'white' : 'var(--slate-700)') + ';">' + t + '</button>';
+  let h = '<h2 style="font-size:18px;font-weight:800;margin:0 0 3px;">🗺️ ' + _astL('ສະຖານະສິນຄ້າທຸກສາຂາ', 'สถานะสินค้าทุกสาขา') + '</h2>'
+    + '<div style="font-size:11px;color:var(--slate-500);margin-bottom:10px;line-height:1.5;">' + _astL('ຄິດສົດຈາກສະຕ໋ອກ POS + ຍອດຂາຍສະເລ່ຍ/ເດືອນ (ໄຟລ໌ Status) · DOH = ສະຕ໋ອກ×30/AVG · ຊື້ລ່າສຸດ = ລວມທຸກສາຂາ', 'คิดสดจากสต๊อก POS + ยอดขายเฉลี่ย/เดือน (ไฟล์ Status) · DOH = สต๊อก×30/AVG · ซื้อล่าสุด = รวมทุกสาขา') + '</div>';
+  if (!_ast) {
+    h += '<div style="background:white;border:1px solid var(--slate-200);border-radius:12px;padding:22px;text-align:center;">'
+      + '<div style="font-size:12px;color:var(--slate-600);margin-bottom:12px;">' + _astL('ໂຫຼດຂໍ້ມູນທຸກສາຂາ (~0.6 MB) — ກົດເມື່ອຕ້ອງການໃຊ້ ບໍ່ຄວນກົດລະຫວ່າງຄືນນັບສະຕ໋ອກ', 'โหลดข้อมูลทุกสาขา (~0.6 MB) — กดเมื่อต้องการใช้ ไม่ควรกดระหว่างคืนนับสต๊อก') + '</div>'
+      + '<button class="btn btn-primary" onclick="astLoad()" ' + (_astBusy ? 'disabled' : '') + ' style="padding:12px 22px;font-size:14px;font-weight:800;">📥 ' + _astL('ໂຫຼດຂໍ້ມູນ', 'โหลดข้อมูล') + '</button></div>';
+    root.innerHTML = h; return;
+  }
+  h += '<div style="display:flex;gap:6px;margin-bottom:10px;">' + tab('sum', _astL('ພາບລວມ', 'ภาพรวม')) + tab('list', _astL('ລາຍການ', 'รายการ')) + tab('plan', '🔁 ' + _astL('ສະເໜີໂອນ', 'เสนอโอน')) + '</div>'
+    + '<div style="display:flex;align-items:center;gap:8px;font-size:10.5px;color:var(--slate-500);margin-bottom:10px;">' + _astL('ໂຫຼດເມື່ອ ', 'โหลดเมื่อ ') + _trDate(_ast.at) + ' · ' + _astN(_ast.rows.length) + ' SKU'
+    + '<button onclick="astLoad()" style="margin-left:auto;background:white;border:1px solid var(--slate-300);border-radius:8px;padding:5px 10px;font-size:11px;font-weight:700;cursor:pointer;">🔄 ' + _astL('ໂຫຼດໃໝ່', 'โหลดใหม่') + '</button></div>';
+  if (_ast.missKey && _ast.missKey.length) h += '<div style="background:#fff7ed;border:1px solid #fed7aa;color:#c2410c;border-radius:9px;padding:8px 11px;font-size:11px;margin-bottom:10px;">⚠️ ' + _astL('ບໍ່ພົບຍອດຂາຍສະເລ່ຍໃນໄຟລ໌ Status ຂອງ: ', 'ไม่พบยอดขายเฉลี่ยในไฟล์ Status ของ: ') + escapeHtml(_ast.missKey.join(', ')) + '</div>';
+  root.innerHTML = h + '<div id="astBody"></div>';
+  if (_astTab === 'sum') astRenderSum();
+  else if (_astTab === 'list') astRenderList();
+  else astRenderPlan();
+}
+
+// ---------- ภาพรวม (สาขา × สถานะ) ----------
+function astRenderSum() {
+  const el = document.getElementById('astBody'); if (!el || !_ast) return;
+  const cnt = {}; _ast.brs.forEach(b => { cnt[b.id] = {}; });
+  _ast.rows.forEach(r => _ast.brs.forEach(b => { const s = r.st[b.id]; if (s === 'no_stock') return; cnt[b.id][s] = (cnt[b.id][s] || 0) + 1; }));
+  const cols = AST_ST_ORDER.filter(s => s !== 'no_stock' && _ast.brs.some(b => cnt[b.id][s]));
+  const th = 'padding:7px 8px;font-size:10px;font-weight:800;text-align:right;white-space:nowrap;border-bottom:1px solid var(--slate-200);';
+  let h = '<div style="overflow-x:auto;background:white;border:1px solid var(--slate-200);border-radius:12px;"><table style="border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;">'
+    + '<thead><tr><th style="' + th + 'text-align:left;position:sticky;left:0;background:white;">' + _astL('ສາຂາ', 'สาขา') + '</th>'
+    + cols.map(s => '<th style="' + th + 'color:' + AST_ST[s].c + ';">' + AST_ST[s].th + '</th>').join('') + '</tr></thead><tbody>';
+  _ast.brs.forEach(b => {
+    h += '<tr><td style="padding:7px 8px;font-size:11.5px;font-weight:800;white-space:nowrap;position:sticky;left:0;background:white;border-bottom:1px solid var(--slate-100);">' + escapeHtml(b.code) + '</td>'
+      + cols.map(s => { const n = cnt[b.id][s] || 0; return '<td style="padding:7px 8px;text-align:right;font-size:12px;border-bottom:1px solid var(--slate-100);">' + (n ? '<a href="javascript:void(0)" onclick="astGoList(' + b.id + ',\'' + s + '\')" style="color:' + AST_ST[s].c + ';font-weight:700;text-decoration:none;">' + _astN(n) + '</a>' : '<span style="color:var(--slate-300);">·</span>') + '</td>'; }).join('') + '</tr>';
+  });
+  h += '</tbody></table></div><div style="font-size:10.5px;color:var(--slate-500);margin-top:8px;">' + _astL('ກົດຕົວເລກ = ເບິ່ງລາຍການ', 'กดตัวเลข = ดูรายการ') + '</div>';
+  el.innerHTML = h;
+}
+function astGoList(brId, st) { _astF = { br: String(brId), st, q: '', buyer: '', page: 0, hits: null }; _astTab = 'list'; astRender(); }
+
+// ---------- รายการ (สถานะทุกสาขาในแถวเดียว) ----------
+function _astFiltered() {
+  const f = _astF; let rows = _ast.rows;
+  if (f.hits) rows = rows.filter(r => f.hits.has(r.bc));
+  if (f.br && f.st) rows = rows.filter(r => r.st[f.br] === f.st);
+  else if (f.st) rows = rows.filter(r => _ast.brs.some(b => r.st[b.id] === f.st));
+  else if (f.br) rows = rows.filter(r => r.st[f.br] !== 'no_stock');
+  if (f.buyer) rows = rows.filter(r => r.buyer === f.buyer);
+  const key = f.br ? (r => -((r.stock[f.br] || 0) + (r.avg[f.br] || 0))) : (r => -_ast.brs.reduce((s, b) => s + Math.abs(r.stock[b.id] || 0), 0));
+  return rows.slice().sort((a, b) => key(a) - key(b));
+}
+async function astSearch() {
+  const q = ((document.getElementById('astQ') || {}).value || '').trim();
+  _astF.q = q; _astF.page = 0; _astF.hits = null;
+  if (q) {
+    if (/^\d{4,}$/.test(q)) _astF.hits = new Set(_ast.rows.filter(r => r.bc.includes(q)).map(r => r.bc));
+    else {
+      try {
+        const like = '%' + q.replace(/[%,()*]/g, ' ') + '%';
+        const data = await _sbSel(() => sb.from('master_products').select('barcode, name_th, name_lo').or('name_th.ilike.' + like + ',name_lo.ilike.' + like).limit(500));
+        (data || []).forEach(m => { _astNames[m.barcode] = m; });
+        _astF.hits = new Set((data || []).map(m => m.barcode));
+      } catch (e) { showToast('Error: ' + (e.message || e), 'error'); }
+    }
+  }
+  astRenderList();
+}
+function astSetF(k, v) { _astF[k] = v; _astF.page = 0; astRenderList(); }
+function astPage(d) { _astF.page = Math.max(0, _astF.page + d); astRenderList(); }
+async function _astFetchNames(bcs) {
+  const need = bcs.filter(b => !_astNames[b]);
+  for (let i = 0; i < need.length; i += 300) {
+    const part = need.slice(i, i + 300);
+    const data = await _sbSel(() => sb.from('master_products').select('barcode, internal_code, name_th, name_lo').in('barcode', part));
+    (data || []).forEach(m => { _astNames[m.barcode] = m; });
+    part.forEach(b => { if (!_astNames[b]) _astNames[b] = { barcode: b }; });
+  }
+}
+function _astName(bc) { const m = _astNames[bc] || {}; return (lang === 'lo' ? (m.name_lo || m.name_th) : (m.name_th || m.name_lo)) || ''; }
+async function astRenderList() {
+  const el = document.getElementById('astBody'); if (!el || !_ast) return;
+  const f = _astF, PG = 100;
+  const rows = _astFiltered(), from = f.page * PG, page = rows.slice(from, from + PG);
+  const buyers = [...new Set(_ast.rows.map(r => r.buyer).filter(Boolean))].sort();
+  const sel = (id, k, opts, cur) => '<select id="' + id + '" onchange="astSetF(\'' + k + '\', this.value)" style="padding:8px;border:1px solid var(--slate-300);border-radius:8px;font-size:12px;">' + opts.map(o => '<option value="' + escapeHtml(o[0]) + '"' + (String(cur) === String(o[0]) ? ' selected' : '') + '>' + escapeHtml(o[1]) + '</option>').join('') + '</select>';
+  let h = '<div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:9px;">'
+    + sel('astBr', 'br', [['', _astL('ທຸກສາຂາ', 'ทุกสาขา')]].concat(_ast.brs.map(b => [String(b.id), b.code])), f.br)
+    + sel('astSt', 'st', [['', _astL('ທຸກສະຖານະ', 'ทุกสถานะ')]].concat(AST_ST_ORDER.filter(s => s !== 'no_stock').map(s => [s, AST_ST[s].th])), f.st)
+    + sel('astBuyer', 'buyer', [['', _astL('ທຸກຈັດຊື້', 'ทุกจัดซื้อ')]].concat(buyers.map(b => [b, b])), f.buyer)
+    + '<input id="astQ" value="' + escapeHtml(f.q) + '" onkeydown="if(event.key===\'Enter\')astSearch()" placeholder="' + _astL('ບາໂຄດ / ຊື່ສິນຄ້າ', 'บาร์โค้ด / ชื่อสินค้า') + '" style="flex:1;min-width:140px;padding:8px;border:1px solid var(--slate-300);border-radius:8px;font-size:12px;">'
+    + '<button onclick="astSearch()" style="padding:8px 12px;border-radius:8px;border:none;background:var(--fs-blue,#0E357F);color:white;font-weight:800;font-size:12px;cursor:pointer;">🔍</button></div>'
+    + '<div style="font-size:11px;color:var(--slate-600);margin-bottom:6px;">' + _astN(rows.length) + ' ' + _astL('ລາຍການ', 'รายการ') + (rows.length > PG ? ' · ' + (from + 1) + '–' + Math.min(from + PG, rows.length) : '') + '</div>'
+    + '<div id="astTbl"><div style="text-align:center;padding:20px;"><div class="loader" style="margin:0 auto;"></div></div></div>';
+  el.innerHTML = h;
+  try { await _astFetchNames(page.map(r => r.bc)); } catch (e) {}
+  const tbl = document.getElementById('astTbl'); if (!tbl) return;
+  const th = 'padding:6px 6px;font-size:10px;font-weight:800;white-space:nowrap;border-bottom:1px solid var(--slate-200);background:white;';
+  let t = '<div style="overflow-x:auto;background:white;border:1px solid var(--slate-200);border-radius:12px;"><table style="border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;">'
+    + '<thead><tr><th style="' + th + 'text-align:left;position:sticky;left:0;min-width:170px;">' + _astL('ສິນຄ້າ', 'สินค้า') + '</th>'
+    + _ast.brs.map(b => '<th style="' + th + 'text-align:center;' + (String(b.id) === f.br ? 'color:var(--fs-blue,#0E357F);' : '') + '">' + escapeHtml(b.code.replace(/^MINI-|^EXP-/, '')) + '</th>').join('') + '</tr></thead><tbody>';
+  page.forEach(r => {
+    t += '<tr><td style="padding:6px;border-bottom:1px solid var(--slate-100);position:sticky;left:0;background:white;max-width:230px;">'
+      + '<div style="font-size:11.5px;font-weight:700;color:var(--slate-800);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + escapeHtml(_astName(r.bc) || '—') + '</div>'
+      + '<div style="font-size:9.5px;color:var(--slate-500);font-family:\'Space Grotesk\',monospace;">' + escapeHtml(r.bc) + (r.buyer ? ' · ' + escapeHtml(r.buyer) : '') + (r.lastBuy ? ' · ' + _astL('ຊື້ ', 'ซื้อ ') + escapeHtml(String(r.lastBuy).slice(0, 10)) : '') + '</div></td>'
+      + _ast.brs.map(b => {
+        const s = r.st[b.id], m = AST_ST[s], stk = r.stock[b.id] || 0, av = r.avg[b.id] || 0;
+        if (s === 'no_stock') return '<td style="border-bottom:1px solid var(--slate-100);text-align:center;color:var(--slate-300);font-size:10px;">·</td>';
+        const doh = av > 0 && stk > 0 ? Math.round(stk * 30 / av) : null;
+        return '<td title="' + escapeHtml(m.th + ' · AVG ' + _astN(av) + (doh != null ? ' · DOH ' + doh : '')) + '" style="padding:4px 3px;border-bottom:1px solid var(--slate-100);text-align:center;">'
+          + '<div style="background:' + m.bg + ';color:' + m.c + ';border-radius:6px;padding:3px 4px;min-width:44px;"><div style="font-size:11.5px;font-weight:800;">' + _astN(stk) + '</div>'
+          + '<div style="font-size:8.5px;font-weight:700;white-space:nowrap;">' + escapeHtml(m.th.replace('Sale No Balance', 'SNB').replace('Out of Stock', 'OOS').replace('Over Stock', 'Over')) + (doh != null ? ' ' + doh + 'd' : '') + '</div></div></td>';
+      }).join('') + '</tr>';
+  });
+  t += '</tbody></table></div>';
+  if (rows.length > PG) t += '<div style="display:flex;gap:8px;justify-content:center;margin-top:10px;">'
+    + '<button onclick="astPage(-1)" ' + (f.page ? '' : 'disabled') + ' class="btn btn-secondary" style="padding:8px 14px;">‹</button>'
+    + '<span style="font-size:12px;align-self:center;">' + (f.page + 1) + ' / ' + Math.ceil(rows.length / PG) + '</span>'
+    + '<button onclick="astPage(1)" ' + (from + PG < rows.length ? '' : 'disabled') + ' class="btn btn-secondary" style="padding:8px 14px;">›</button></div>';
+  tbl.innerHTML = page.length ? t : '<div style="text-align:center;padding:24px;color:var(--slate-400);font-size:12px;">' + _astL('ບໍ່ມີລາຍການ', 'ไม่มีรายการ') + '</div>';
+}
+
+// ---------- เสนอโอน (ตรรกะ transfer_form.html) ----------
+function astComputePlan(data, P) {
+  const brs = data.brs, src = new Set(P.src.map(Number)), dst = new Set(P.dst.map(Number)), stSet = new Set(P.srcSt), dSt = new Set(P.dstSt || ['out', 'sale_nobal', 'no_stock']);
+  const rank = {}; AST_DEST_ORDER.forEach((c, i) => { rank[c] = i; });
+  const out = [];
+  data.rows.forEach(r => {
+    const info = {};
+    brs.forEach(b => { const stock = r.stock[b.id] || 0, avgM = b.isDC ? 0 : (r.avg[b.id] || 0); info[b.id] = { stock, avgM, avg: avgM / 30, st: r.st[b.id] }; });
+    const sources = [];
+    brs.forEach(b => {
+      if (!src.has(b.id)) return;
+      const i = info[b.id];
+      if (!stSet.has(i.st) || i.stock <= 0) return;
+      let avail;
+      if (b.isDC) avail = Math.floor(i.stock);
+      else if (i.st === 'nonmove') avail = Math.floor(i.stock - i.avg * P.nmKeep);
+      else avail = Math.floor(i.stock - i.avg * P.srcKeep);
+      if (avail > 0) sources.push({ b, ...i, rem: avail });
+    });
+    if (!sources.length) return;
+    const sales = brs.filter(b => info[b.id].avg > 0);
+    const avgSales = sales.length ? sales.reduce((s, b) => s + info[b.id].avg, 0) / sales.length : 0;
+    const dests = [];
+    brs.forEach(b => {
+      if (!dst.has(b.id) || b.isDC) return;
+      const i = info[b.id];
+      let need = 0, pri = 99;
+      if (i.st === 'out') { need = Math.max(P.minFacing, Math.ceil(i.avg * P.targetDOH - i.stock)); pri = 1; }
+      else if (i.st === 'sale_nobal') { need = Math.max(P.minFacing, Math.ceil(i.avg * P.targetDOH - i.stock)); pri = 2; }
+      else if (i.st === 'no_stock' && !b.isSuper && avgSales > 0) { need = Math.max(P.minFacing, Math.ceil(avgSales * P.facingDOH)); pri = 3; }
+      if (need > 0 && dSt.has(i.st)) dests.push({ b, ...i, rem: need, pri });
+    });
+    if (!dests.length) return;
+    const sr = s => s.b.isDC ? 0 : (s.st === 'nonmove' ? 1 : 2);
+    sources.sort((a, c) => sr(a) - sr(c) || c.rem - a.rem);
+    dests.sort((a, c) => (rank[a.b.code] ?? 999) - (rank[c.b.code] ?? 999) || a.pri - c.pri);
+    let si = 0, di = 0;
+    while (si < sources.length && di < dests.length) {
+      const s = sources[si], d = dests[di];
+      const qty = Math.min(s.rem, d.rem);
+      if (qty > 0) {
+        out.push({ bc: r.bc, buyer: r.buyer, from: s.b.id, fromSt: s.st, fromStock: s.stock, to: d.b.id, toSt: d.st, toStock: d.stock, toAvgM: d.avgM, qty, dohAfter: d.avg > 0 ? (d.stock + qty) / d.avg : null });
+        s.rem -= qty; d.rem -= qty;
+      }
+      if (s.rem <= 0) si++;
+      if (d.rem <= 0) di++;
+    }
+  });
+  return out;
+}
+function _astReadP() {
+  const num = (id, def) => { const v = Number((document.getElementById(id) || {}).value); return isFinite(v) && v >= 0 ? v : def; };
+  _astP.targetDOH = num('astTarget', 30); _astP.srcKeep = num('astSrcKeep', 30); _astP.nmKeep = num('astNmKeep', 0);
+  _astP.facingDOH = num('astFacing', 15); _astP.minFacing = Math.max(1, num('astMin', 3));
+  const chk = cls => [...document.querySelectorAll('.' + cls + ':checked')].map(x => x.value);
+  _astP.src = chk('astSrcB').map(Number); _astP.dst = chk('astDstB').map(Number); _astP.srcSt = chk('astSrcS'); _astP.dstSt = chk('astDstS');
+}
+function astRunPlan() {
+  _astReadP();
+  if (!_astP.src.length || !_astP.dst.length || !_astP.srcSt.length || !_astP.dstSt.length) { showToast(_astL('ເລືອກສາຂາຕົ້ນທາງ / ສະຖານະ / ປາຍທາງ ຢ່າງໜ້ອຍ 1', 'เลือกสาขาต้นทาง / สถานะ / ปลายทาง อย่างน้อย 1'), 'warning'); return; }
+  const lines = astComputePlan(_ast, _astP);
+  const routes = {};
+  lines.forEach(x => { const k = x.from + '>' + x.to; const r = routes[k] || (routes[k] = { k, from: x.from, to: x.to, lines: [], qty: 0, on: true }); r.lines.push(x); r.qty += x.qty; });
+  _astPlan = { at: Date.now(), lines, routes: Object.values(routes).sort((a, b) => b.lines.length - a.lines.length), P: JSON.parse(JSON.stringify(_astP)) };
+  astRenderPlan();
+}
+function astRenderPlan() {
+  const el = document.getElementById('astBody'); if (!el || !_ast) return;
+  const P = _astP, br = id => _ast.brs.find(b => b.id === Number(id));
+  const cb = (cls, val, on, lbl) => '<label style="display:inline-flex;align-items:center;gap:4px;font-size:11px;margin:0 8px 4px 0;white-space:nowrap;"><input type="checkbox" class="' + cls + '" value="' + escapeHtml(String(val)) + '"' + (on ? ' checked' : '') + '>' + escapeHtml(lbl) + '</label>';
+  const inp = (id, v, lbl) => '<label style="display:flex;flex-direction:column;font-size:10.5px;color:var(--slate-600);gap:3px;">' + lbl + '<input id="' + id + '" type="number" min="0" value="' + v + '" style="padding:7px;border:1px solid var(--slate-300);border-radius:8px;font-size:13px;width:100%;"></label>';
+  const box = 'background:white;border:1px solid var(--slate-200);border-radius:12px;padding:11px 12px;margin-bottom:9px;';
+  let h = '<div style="' + box + '"><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;">'
+    + inp('astTarget', P.targetDOH, _astL('ເຕີມ OOS/SNB ໃຫ້ພໍ (ວັນ)', 'เติม OOS/SNB ให้พอ (วัน)'))
+    + inp('astSrcKeep', P.srcKeep, _astL('Over ເກັບໄວ້ (ວັນ)', 'Over เก็บไว้ (วัน)'))
+    + inp('astNmKeep', P.nmKeep, _astL('Nonmove ເກັບໄວ້ (ວັນ)', 'Nonmove เก็บไว้ (วัน)'))
+    + inp('astFacing', P.facingDOH, _astL('No Stock ວາງໜ້າຮ້ານ (ວັນ)', 'No Stock วางหน้าร้าน (วัน)'))
+    + inp('astMin', P.minFacing, _astL('ຂັ້ນຕ່ຳ (ຊິ້ນ)', 'ขั้นต่ำ (ชิ้น)')) + '</div></div>'
+    + '<div style="' + box + '"><div style="font-size:11px;font-weight:800;margin-bottom:5px;">' + _astL('ຕົ້ນທາງ', 'ต้นทาง') + '</div>'
+    + _ast.brs.map(b => cb('astSrcB', b.id, P.src.includes(b.id), b.code)).join('')
+    + '<div style="font-size:11px;font-weight:800;margin:6px 0 5px;">' + _astL('ສະຖານະຕົ້ນທາງ', 'สถานะต้นทาง') + '</div>'
+    + ['dc', 'nonmove', 'over', 'recv180', 'onhand'].map(s => cb('astSrcS', s, P.srcSt.includes(s), AST_ST[s].th)).join('')
+    + '<div style="font-size:11px;font-weight:800;margin:6px 0 5px;">' + _astL('ປາຍທາງ', 'ปลายทาง') + ' <span style="font-weight:500;color:var(--slate-500);">(OOS → SNB → No Stock · ' + _astL('Super ບໍ່ຮັບ No Stock', 'Super ไม่รับ No Stock') + ')</span></div>'
+    + _ast.brs.filter(b => !b.isDC).map(b => cb('astDstB', b.id, P.dst.includes(b.id), b.code)).join('')
+    + '<div style="font-size:11px;font-weight:800;margin:6px 0 5px;">' + _astL('ສະຖານະປາຍທາງ', 'สถานะปลายทาง') + '</div>'
+    + ['out', 'sale_nobal', 'no_stock'].map(s => cb('astDstS', s, (P.dstSt || []).includes(s), AST_ST[s].th + (s === 'no_stock' ? _astL(' (ວາງໜ້າຮ້ານໃໝ່ — ລາຍການຫຼາຍ)', ' (วางหน้าร้านใหม่ — รายการเยอะ)') : ''))).join('')
+    + '<button class="btn btn-primary" onclick="astRunPlan()" style="width:100%;margin-top:8px;padding:11px;font-weight:800;">⚙️ ' + _astL('ຄຳນວນແຜນໂອນ', 'คำนวณแผนโอน') + '</button></div>';
+  if (_astPlan) {
+    const pl = _astPlan, on = pl.routes.filter(r => r.on);
+    h += '<div style="' + box + '"><div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap;">'
+      + '<div style="font-size:13px;font-weight:800;">' + _astN(pl.lines.length) + ' ' + _astL('ລາຍການ', 'รายการ') + ' · ' + pl.routes.length + ' ' + _astL('ເສັ້ນທາງ', 'เส้นทาง') + ' · ' + _astN(pl.lines.reduce((s, x) => s + x.qty, 0)) + ' ' + _astL('ຊິ້ນ', 'ชิ้น') + '</div>'
+      + '<button onclick="astExportPlan()" style="margin-left:auto;background:white;border:1px solid var(--slate-300);border-radius:8px;padding:6px 11px;font-size:11px;font-weight:700;cursor:pointer;">📥 Excel</button></div>';
+    if (!pl.routes.length) h += '<div style="text-align:center;padding:14px;color:var(--slate-400);font-size:12px;">' + _astL('ບໍ່ມີລາຍການທີ່ຄວນໂອນ', 'ไม่มีรายการที่ควรโอน') + '</div>';
+    else h += '<div style="display:flex;flex-direction:column;gap:5px;">' + pl.routes.map((r, i) =>
+      '<label style="display:flex;align-items:center;gap:8px;padding:7px 9px;border:1px solid var(--slate-200);border-radius:9px;font-size:12px;cursor:pointer;">'
+      + '<input type="checkbox" onchange="astRouteOn(' + i + ', this.checked)"' + (r.on ? ' checked' : '') + '>'
+      + '<span style="flex:1;"><b>' + escapeHtml(br(r.from).code) + '</b> → <b>' + escapeHtml(br(r.to).code) + '</b></span>'
+      + '<span style="color:var(--slate-600);font-variant-numeric:tabular-nums;">' + _astN(r.lines.length) + ' SKU · ' + _astN(r.qty) + ' ' + _astL('ຊິ້ນ', 'ชิ้น') + (r.made ? ' <b style="color:var(--emerald-600,#059669);">✓ ' + escapeHtml(r.made) + '</b>' : '') + '</span></label>').join('') + '</div>';
+    if (pl.routes.length && _astCanCreate()) h += '<button class="btn btn-primary" id="astCreateBtn" onclick="astCreateTransfers()" ' + (on.length && !_astCreating ? '' : 'disabled') + ' style="width:100%;margin-top:10px;padding:12px;font-weight:800;background:var(--fs-red,#e11d48);">📝 ' + _astL('ສ້າງໃບໂອນ (draft) ', 'สร้างใบโอน (draft) ') + on.length + ' ' + _astL('ໃບ', 'ใบ') + '</button>'
+      + '<div style="font-size:10.5px;color:var(--slate-500);margin-top:6px;line-height:1.5;">' + _astL('ສ້າງເປັນ draft → ສາຂາຕົ້ນທາງເປີດໃນໜ້າ "ໂອນສະຕ໋ອກ" ສະແກນ/ແກ້ຈຳນວນ/ປິດໃບ/Export ໄຟລ໌ເດີມ', 'สร้างเป็น draft → สาขาต้นทางเปิดในหน้า "โอนสต๊อก" สแกน/แก้จำนวน/ปิดใบ/Export ไฟล์เดิม') + '</div>';
+    else if (pl.routes.length) h += '<div style="font-size:10.5px;color:var(--slate-500);margin-top:8px;">' + _astL('ສ້າງໃບໂອນໄດ້ສະເພາະ Admin/SCC/BCS/IT — ດາວໂຫຼດ Excel ໄປສົ່ງໄດ້', 'สร้างใบโอนได้เฉพาะ Admin/SCC/BCS/IT — ดาวน์โหลด Excel ไปส่งได้') + '</div>';
+    h += '</div>';
+  }
+  el.innerHTML = h;
+}
+function astRouteOn(i, v) { if (_astPlan && _astPlan.routes[i]) { _astPlan.routes[i].on = !!v; const btn = document.getElementById('astCreateBtn'); const n = _astPlan.routes.filter(r => r.on).length; if (btn) { btn.disabled = !n; btn.textContent = '📝 ' + _astL('ສ້າງໃບໂອນ (draft) ', 'สร้างใบโอน (draft) ') + n + ' ' + _astL('ໃບ', 'ใบ'); } } }
+async function astExportPlan() {
+  if (!_astPlan) return;
+  try { await _astFetchNames([...new Set(_astPlan.lines.map(x => x.bc))]); } catch (e) {}
+  const br = id => (_ast.brs.find(b => b.id === Number(id)) || {}).code || id;
+  const txt = v => ({ t: 's', v: String(v == null ? '' : v), z: '@' });
+  const aoa = [[_astL('ລະຫັດສິນຄ້າ', 'รหัสสินค้า'), 'Barcode', _astL('ຊື່ສິນຄ້າ', 'ชื่อสินค้า'), _astL('ຈັດຊື້', 'จัดซื้อ'), _astL('ຕົ້ນທາງ', 'ต้นทาง'), 'Status', 'Stock', _astL('ປາຍທາງ', 'ปลายทาง'), 'Status', 'Stock', 'AVG/M', _astL('ຈຳນວນໂອນ', 'จำนวนโอน'), _astL('DOH ຫຼັງໂອນ', 'DOH หลังโอน')]]
+    .concat(_astPlan.lines.map(x => [txt((_astNames[x.bc] || {}).internal_code || ''), txt(x.bc), _astName(x.bc), x.buyer || '', br(x.from), AST_ST[x.fromSt].th, x.fromStock, br(x.to), AST_ST[x.toSt].th, x.toStock, x.toAvgM, x.qty, x.dohAfter == null ? '' : Math.round(x.dohAfter)]));
+  const ws = XLSX.utils.aoa_to_sheet(aoa);
+  ws['!cols'] = [{ wch: 13 }, { wch: 15 }, { wch: 42 }, { wch: 10 }, { wch: 14 }, { wch: 13 }, { wch: 8 }, { wch: 14 }, { wch: 13 }, { wch: 8 }, { wch: 7 }, { wch: 9 }, { wch: 9 }];
+  const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, 'Plan');
+  XLSX.writeFile(wb, 'TransferPlan_' + localDayKey(new Date()) + '.xlsx');
+}
+async function _astNewTransfer(from, to, note) {
+  const payload = { from_branch_id: from, to_branch_id: to, status: 'draft', note, created_by: user.id, created_by_name: user.full_name || user.username };
+  let seq = 1;
+  try {
+    const { data: last } = await sb.from('stock_transfers').select('transfer_no').like('transfer_no', 'TR-%').order('transfer_no', { ascending: false }).limit(1).maybeSingle();
+    if (last && last.transfer_no) { const n = parseInt(String(last.transfer_no).replace(/\D/g, ''), 10); if (!isNaN(n)) seq = n + 1; }
+  } catch (e) {}
+  let error = null;
+  for (let attempt = 0; attempt < 15; attempt++) {
+    payload.transfer_no = 'TR-' + String(seq).padStart(4, '0');
+    let res;
+    try { res = await sb.from('stock_transfers').insert(payload).select().single(); } catch (e) { res = { error: e }; }
+    if (!res.error) return res.data;
+    error = res.error;
+    if (res.error.code === '23505' || /duplicate key/i.test(res.error.message || '')) { seq++; continue; }
+    break;
+  }
+  throw error || new Error('insert failed');
+}
+async function astCreateTransfers() {
+  if (_astCreating || !_astPlan || !_astCanCreate()) return;
+  _astCreating = true;   // 🔒 ล็อกก่อน await ใดๆ (MEMORY 45)
+  const btn = document.getElementById('astCreateBtn'); if (btn) btn.disabled = true;
+  const routes = _astPlan.routes.filter(r => r.on);
+  const br = id => (_ast.brs.find(b => b.id === Number(id)) || {}).code || id;
+  try {
+    const n = routes.reduce((s, r) => s + r.lines.length, 0);
+    if (!routes.length || !confirm(_astL('ສ້າງໃບໂອນ draft ', 'สร้างใบโอน draft ') + routes.length + _astL(' ໃບ (', ' ใบ (') + n + _astL(' ລາຍການ)?', ' รายการ)?'))) return;
+    await _astFetchNames([...new Set(routes.flatMap(r => r.lines.map(x => x.bc)))]);
+    const note = _astL('ສະເໜີໂອນອັດຕະໂນມັດ ', 'เสนอโอนอัตโนมัติ ') + localDayKey(new Date()) + ' · DOH ' + _astPlan.P.targetDOH + ' · Over ' + _astPlan.P.srcKeep + ' · NM ' + _astPlan.P.nmKeep + ' · NoStock ' + _astPlan.P.facingDOH + '/' + _astPlan.P.minFacing;
+    const made = [], fail = [];
+    for (const r of routes) {
+      try {
+        const t = await _astNewTransfer(r.from, r.to, note);
+        const items = r.lines.map(x => ({ transfer_id: t.id, barcode: x.bc, internal_code: (_astNames[x.bc] || {}).internal_code || null, product_name: _astName(x.bc) || x.bc, qty: x.qty, from_pos: x.fromStock, to_pos: x.toStock, scanned_by_name: user.full_name || user.username }));
+        for (let i = 0; i < items.length; i += 300) {
+          const { error } = await sb.from('stock_transfer_items').insert(items.slice(i, i + 300));
+          if (error) throw error;
+        }
+        made.push(t.transfer_no + ' ' + br(r.from) + '→' + br(r.to));
+        r.on = false; r.made = t.transfer_no;
+      } catch (e) { fail.push(br(r.from) + '→' + br(r.to) + ': ' + (e.message || e)); log('ast create error', e); }
+    }
+    if (made.length) logActivity('transfer_plan_create', made.length + ' · ' + made.slice(0, 20).join(', '));
+    if (fail.length) showToast('⚠️ ' + _astL('ສ້າງບໍ່ສຳເລັດ ', 'สร้างไม่สำเร็จ ') + fail.length + _astL(' ໃບ: ', ' ใบ: ') + fail[0], 'error');
+    if (made.length) showToast('✅ ' + _astL('ສ້າງໃບໂອນແລ້ວ ', 'สร้างใบโอนแล้ว ') + made.length + _astL(' ໃບ', ' ใบ'), 'success');
+  } finally {
+    _astCreating = false;
+    astRenderPlan();
+  }
+}
+window.astLoad = astLoad; window.astSetTab = astSetTab; window.astGoList = astGoList; window.astSearch = astSearch; window.astSetF = astSetF;
+window.astPage = astPage; window.astRunPlan = astRunPlan; window.astRouteOn = astRouteOn; window.astExportPlan = astExportPlan; window.astCreateTransfers = astCreateTransfers;
 
 let _psStats = null;
 function renderProductStatusPage() {
@@ -15666,6 +16077,7 @@ const RM_ROLES = ['counter', 'verifier', 'audit', 'it', 'ctl', 'bcs', 'scc', 'ad
 let _rmRole = 'counter';
 // คำอธิบายสั้น (d) + สิทธิ์พิเศษ (p) ต่อหน้า — ไทยล้วน (เครื่องมือ admin) เพื่อกันลืมว่าแต่ละหน้าทำอะไร/ใครทำได้
 const PAGE_PERM_DESC = {
+  stockstatus: { d: 'สถานะสินค้าทุกสาขา (Over/OOS/Nonmove ฯลฯ) + เสนอโอนระหว่างสาขา', p: 'ดูได้ทุกคนที่เปิดให้ · สร้างใบโอน draft = Admin/SCC/BCS/IT' },
   calendar: { d: 'ปฏิทินงาน: อีเว้นท์/การตลาด/งานที่ต้องทำ/ประชุม + ผู้เกี่ยวข้อง + แจ้งเตือน', p: 'ทุกไอดีเพิ่มงานได้ · แก้ได้เฉพาะผู้สร้าง/ผู้เกี่ยวข้อง/Admin·SCC·BCS' },
   stockcheck: { d: 'ดูข้อมูลสินค้า/สต๊อก + แจ้งปัญหา (ไม่บันทึกการนับ)' },
   pricecheck: { d: 'เช็คราคาป้าย vs ระบบ · จัดกลุ่ม/พิมพ์ตาม Gondola', p: 'ทุก role บันทึกได้ · กด "แก้แล้ว/ติดแล้ว" = CTL ขึ้นไป' },
@@ -27486,7 +27898,7 @@ async function loadDashboard() {
 
   // ---------- 2) ข้อมูลนับ (ชุดเดียวกับหน้าคลาดเคลื่อน) ----------
   let vAll = [];
-  try { vAll = await computeVarianceItems('session'); } catch (e) { log('dash variance error', e); set('dashTodo', '<div style="color:var(--rose-500);font-size:11px;">Error: ' + escapeHtml(e.message || String(e)) + '</div>'); return; }
+  try { vAll = await computeVarianceItems('session', { delta: true }); } catch (e) { log('dash variance error', e); set('dashTodo', '<div style="color:var(--rose-500);font-size:11px;">Error: ' + escapeHtml(e.message || String(e)) + '</div>'); return; }
   const valid = vAll.filter(it => !it.isOrphan);
   const complete = valid.filter(it => it.isComplete), pending = valid.filter(it => !it.isComplete);
   const stCount = {}; complete.forEach(it => { const g = _varStageGroup(varStage(it).key); stCount[g] = (stCount[g] || 0) + 1; });
@@ -27739,8 +28151,62 @@ async function fetchExpectedGondolas(productIds) {
   return map;
 }
 
+// 📉 ยอดนับแบบ "ดึงเฉพาะแถวใหม่/แก้ไข" (Ball 2026-12-03 · ก่อนนับ SUPERMART)
+//    ใช้เฉพาะหน้าที่รีเฟรชเอง (ศูนย์ควบคุม · คิวงานตามหาอัตโนมัติ · Dashboard) — งานสำคัญ (ตัดสิน/อนุมัติ/ปิดรอบ/Excel) ดึงเต็มเสมอ
+//    กันพลาด: ทับซ้อน 2 นาที · เทียบจำนวนแถวกับ server ทุกครั้ง (ไม่ตรง = มีการลบ → โหลดเต็ม) · โหลดเต็มทุก 10 นาทีแล้วเทียบผล
+//    (ไม่ตรง = log sc_delta_mismatch + เครื่องนี้กลับไปดึงเต็มแบบเดิม) · ปิดทั้งระบบ: app_settings.sc_delta_off = 'true'
+const SC_DELTA_FULL_MS = 600000, SC_DELTA_OVERLAP_MS = 120000;
+let _scDelta = null;        // { key, rows: Map(id→row), wm, fullAt }
+let _scDeltaBad = false;    // เครื่องนี้เจอผลไม่ตรง → ดึงเต็มตลอด session
+let _scDeltaOffAt = 0, _scDeltaOff = false;
+const _scTs = s => String(s || '').replace(/\.(\d+)/, (m, d) => '.' + (d + '000000').slice(0, 6)).replace(/(T\d\d:\d\d:\d\d)(?![.\d])/, '$1.000000');
+const _scSig = rows => rows.map(r => [r.id, r.updated_at, r.counted_qty, r.location_code, r.gondola_code, r.count_role, r.session_id].join('|')).sort().join('\n');
+function _scSort(rows) {   // = order('counted_at' desc).order('id') ของ server
+  return rows.sort((a, b) => { const x = _scTs(a.counted_at), y = _scTs(b.counted_at); return x < y ? 1 : x > y ? -1 : (a.id - b.id); });
+}
+async function _scDeltaIsOff() {
+  if (Date.now() - _scDeltaOffAt < SC_DELTA_FULL_MS) return _scDeltaOff;
+  _scDeltaOffAt = Date.now();
+  try { const { data } = await sb.from('app_settings').select('value').eq('key', 'sc_delta_off').maybeSingle(); _scDeltaOff = !!(data && String(data.value).replace(/"/g, '') === 'true'); } catch (e) {}
+  return _scDeltaOff;
+}
+async function fetchSessionCounts(sid, useDelta) {
+  const full = () => fetchAllQuery(() => sb.from('stock_counts').select(VAR_SC_COLS + ', updated_at')
+    .eq('branch_id', branch.id).eq('session_id', sid).order('counted_at', { ascending: false }).order('id'));
+  const key = branch.id + '|' + sid, C = _scDelta && _scDelta.key === key ? _scDelta : null;
+  const keep = rows => {
+    let wm = ''; rows.forEach(r => { const t = _scTs(r.updated_at); if (t > wm) wm = t; });
+    _scDelta = { key, rows: new Map(rows.map(r => [r.id, r])), wm, wmRaw: rows.reduce((m, r) => (!m || _scTs(r.updated_at) > _scTs(m)) ? r.updated_at : m, ''), fullAt: Date.now() };
+  };
+  const off = useDelta ? await _scDeltaIsOff() : true;
+  if (!useDelta || off || _scDeltaBad || !C || Date.now() - C.fullAt >= SC_DELTA_FULL_MS) {
+    const rows = await full();
+    // เทียบผลสะสมแบบ delta กับของจริง (เฉพาะตอนครบ 10 นาที)
+    if (useDelta && !off && C && !_scDeltaBad && C.touched && _scSig([...C.rows.values()]) !== _scSig(rows)) {
+      _scDeltaBad = true;
+      try { logActivity('sc_delta_mismatch', 'session ' + sid + ' · delta ' + C.rows.size + ' / full ' + rows.length); } catch (e) {}
+    }
+    keep(rows);
+    return rows;
+  }
+  // ⚡ delta: แถวที่ updated_at ใหม่กว่าจุดล่าสุด (ทับซ้อน 2 นาที กันแถวที่ commit ช้า)
+  const since = C.wmRaw ? new Date(new Date(C.wmRaw).getTime() - SC_DELTA_OVERLAP_MS).toISOString() : '1970-01-01T00:00:00Z';
+  const [chg, cnt] = await Promise.all([
+    fetchAllQuery(() => sb.from('stock_counts').select(VAR_SC_COLS + ', updated_at').eq('branch_id', branch.id).eq('session_id', sid).gte('updated_at', since).order('id')),
+    sb.from('stock_counts').select('id', { count: 'exact', head: true }).eq('branch_id', branch.id).eq('session_id', sid)
+  ]);
+  if (cnt.error) throw cnt.error;
+  (chg || []).forEach(r => C.rows.set(r.id, r));
+  if (cnt.count == null || cnt.count !== C.rows.size) {   // มีแถวถูกลบ/ย้ายรอบ → โหลดเต็ม
+    const rows = await full(); keep(rows); return rows;
+  }
+  (chg || []).forEach(r => { if (_scTs(r.updated_at) > C.wm) { C.wm = _scTs(r.updated_at); C.wmRaw = r.updated_at; } });
+  if ((chg || []).length) C.touched = true;
+  return _scSort([...C.rows.values()].map(r => Object.assign({}, r)));
+}
+
 // คำนวณ items ต่อ distinct product (final vs POS + variance level) — แหล่งความจริงเดียว ใช้ร่วมทั้งหน้าคลาดเคลื่อน + Dashboard (กันตัวเลขไม่ตรงกัน)
-async function computeVarianceItems(periodOverride) {
+async function computeVarianceItems(periodOverride, opts) {
   const _vp = periodOverride || (_varianceFilter && _varianceFilter.period) || 'session';
   {
     // Build date filter
@@ -27763,7 +28229,7 @@ async function computeVarianceItems(periodOverride) {
     // โหลด stock_counts ของ branch (กับ products) — fetchAllQuery กัน limit 1000 (variance ต้องเห็นครบ)
     // 📉 ลดข้อมูล (Ball 2026-11-24): เลือกเฉพาะคอลัมน์ที่ใช้ (เดิม * ~30 คอลัมน์) + ข้อมูลสินค้าดึงแยก แคช 10 นาที
     //    (ศูนย์ควบคุมรีเฟรชทุก 2 นาที — เดิม join products ทุกแถวทุกครั้ง ≈ 1/3 ของข้อมูล)
-    const counts = await fetchAllQuery(() => {
+    const counts = (sessionFilter && _vp === 'session') ? await fetchSessionCounts(sessionFilter, !!(opts && opts.delta)) : await fetchAllQuery(() => {
       let query = sb.from('stock_counts')
         .select(VAR_SC_COLS)
         .eq('branch_id', branch.id);
@@ -38038,7 +38504,7 @@ async function ctrLoad(quiet) {
     const since = new Date(now - 60 * 60000).toISOString();
     const [gs, vAll, posIds, pogRows, recent, locRows, huntRes, staffUsers, hlogs] = await Promise.all([
       fetchAllQuery(() => sb.from('gondola_status').select('id, location_code, status, opened_at, counting_started_at, counting_finished_at, verifying_started_at, verifying_finished_at, completed_at, active_counter_id, active_verifier_id').eq('session_id', sid).order('id')),
-      computeVarianceItems('session'),
+      computeVarianceItems('session', { delta: true }),
       opt(fetchAllQuery(() => sb.from('products').select('id').eq('branch_id', branch.id).eq('is_active', true).gt('pos_qty', 0).order('id')), _cL('ສິນຄ້າບໍ່ໄດ້ນັບ', 'สินค้าไม่ได้นับ')),
       opt(fetchAllQuery(() => sb.from('pan_o_grams').select('product_id, location_code').eq('branch_id', branch.id).order('id')), 'Pan-O-Gram'),
       opt(fetchAllQuery(() => sb.from('stock_counts').select('id, user_id, count_role, location_code, counted_at').eq('session_id', sid).gte('counted_at', since).order('id')), _cL('ພະນັກງານ', 'พนักงาน')),
@@ -38741,7 +39207,7 @@ async function huntSync(quiet) {
   // 🚫 งานว่างที่มีคน "ไม่พบ" ครบตามเกณฑ์แล้ว (เดิมต้อง 2 คน · ตอนนี้ 1 คน) → ส่งให้หัวหน้ายืนยัน 0
   if (await _huntConvertNf()) await huntFetch();
   if (typeof _varianceFilter !== 'undefined' && _varianceFilter && _varianceFilter.period === 'round') _varianceFilter.period = 'session';
-  const items = await computeVarianceItems('session');
+  const items = await computeVarianceItems('session', { delta: !!quiet });   // คิวอัตโนมัติ = ดึงเฉพาะยอดใหม่ · กดอัปเดตเอง = ดึงเต็ม
   _varianceAllData = items;
   const valid = items.filter(i => !i.isOrphan);
   _varianceData = valid.filter(i => i.isComplete); _variancePending = valid.filter(i => !i.isComplete);
