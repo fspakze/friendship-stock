@@ -4,7 +4,7 @@
   "short_name": "FS Stock",
   "start_url": "./bookmark.html",
   "scope": "./",
-  "display": "browser",
+  "display": "standalone",
   "background_color": "#ffffff",
   "theme_color": "#0d9488",
   "icons": [
