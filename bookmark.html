@@ -7,7 +7,10 @@
 <title>Friendship Stock — เลือก URL</title>
 
 <!-- PWA / iOS -->
-<link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxODAgMTgwIj48cmVjdCB3aWR0aD0iMTgwIiBoZWlnaHQ9IjE4MCIgcng9IjQwIiBmaWxsPSIjMGQ5NDg4Ii8+PHRleHQgeD0iOTAiIHk9IjEyMCIgZm9udC1zaXplPSI4MCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0id2hpdGUiPvCfk5w8L3RleHQ+PC9zdmc+">
+<link rel="manifest" href="manifest-bookmark.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<meta name="apple-mobile-web-app-title" content="FS Stock">
 
 <style>
 :root {
@@ -69,14 +72,16 @@ body {
   width: 80px;
   height: 80px;
   margin: 0 auto 12px;
-  background: linear-gradient(135deg, var(--teal-500), var(--teal-700));
+  background: #fff;
   border-radius: 20px;
+  overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 40px;
   box-shadow: 0 10px 30px rgba(13, 148, 136, 0.3);
 }
+.logo img { width: 100%; height: 100%; display: block; }
 h1 {
   font-size: 22px;
   font-weight: 800;
@@ -339,7 +344,7 @@ h1 {
   
   <!-- Header -->
   <div class="header">
-    <div class="logo">📦</div>
+    <div class="logo"><img src="icons/icon-192.png" alt="Friendship"></div>
     <h1 id="title">Friendship Stock</h1>
     <div class="subtitle" id="subtitle">ປາກເຊ • ລາວ • v4.0</div>
   </div>
