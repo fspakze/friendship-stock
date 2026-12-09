@@ -3275,10 +3275,12 @@ async function login() {
 let _countMenuEnabled = true; // เปิด/ปิดเมนูนับสต๊อก (scan+tiebreaker) ของ counter/verifier — คำนวณต่อสาขาปัจจุบัน
 let _countMenuRaw = 'on';      // ค่าดิบจาก app_settings: 'on' (ทุกสาขา) · 'off' (ปิดหมด) · 'branch:5,7' (เปิดเฉพาะ branch id ที่ระบุ)
 let _appAccessMode = 'open';  // 🔒 สวิตช์เปิด/ปิดการใช้งานพนักงาน (app_settings.app_access_mode): 'open' | 'admin_only' = เข้าได้เฉพาะ role admin
-function appAccessBlocked(u) { return _appAccessMode === 'admin_only' && !!u && u.role !== 'admin'; }
+// 🔒 ปิดเฉพาะไอดีที่สร้างไว้นับสต๊อก Ver1-25 / Count1-25 (Ball 2026-12-09) — ไอดีอื่นทุกตัวเข้าได้ปกติ (ค่า DB 'admin_only' ใช้ชื่อเดิม)
+function appAccessIsCountId(u) { return !!u && u.role !== 'admin' && /^(ver|count)\d+$/i.test(String(u.username || '').trim()); }
+function appAccessBlocked(u) { return _appAccessMode === 'admin_only' && appAccessIsCountId(u); }
 function branchScopeBlocked(u, br) { u = u || user; br = br || branch; return !!(u && br && u.branch_id && !isAllBranch(u) && Number(br.id) !== Number(u.branch_id)); }
 function branchScopeMsg() { return lang === 'lo' ? '🏪 ໄອດີນີ້ເຂົ້າໄດ້ສະເພາະສາຂາຂອງຕົນເອງ — ກະລຸນາເລືອກສາຂາຂອງທ່ານ' : '🏪 ไอดีนี้เข้าได้เฉพาะสาขาของตัวเอง — กรุณาเลือกสาขาของคุณ'; }
-function appAccessMsg() { return lang === 'lo' ? '🔒 ລະບົບປິດການໃຊ້ງານຊົ່ວຄາວ — ເຂົ້າໄດ້ສະເພາະ Admin' : '🔒 ระบบปิดการใช้งานชั่วคราว — เข้าได้เฉพาะ Admin'; }
+function appAccessMsg() { return lang === 'lo' ? '🔒 ໄອດີນັບສະຕັອກປິດການໃຊ້ງານຊົ່ວຄາວ' : '🔒 ไอดีนับสต๊อกปิดการใช้งานชั่วคราว'; }
 // อ่านค่าสดจาก DB (ออนไลน์เท่านั้น · เน็ตหลุด/error = คงค่าเดิม ไม่เตะคนออกเพราะเน็ต)
 async function appAccessFetch() {
   if (!fsIsOnline()) return;
@@ -3429,14 +3431,14 @@ async function appAccessSet(mode) {
   if (!user || user.role !== 'admin') { showToast(isLao ? 'ບໍ່ມີສິດ' : 'ไม่มีสิทธิ์', 'error'); return; }
   const off = mode === 'admin_only';
   const msg = off
-    ? (isLao ? 'ປິດການໃຊ້ງານພະນັກງານ?\n\n• ເຂົ້າໄດ້ສະເພາະໄອດີ Admin\n• ຄົນທີ່ໃຊ້ຢູ່ຈະຖືກອອກຈາກລະບົບພາຍໃນ ~3 ນາທີ' : 'ปิดการใช้งานพนักงาน?\n\n• เข้าได้เฉพาะไอดี Admin\n• คนที่ใช้อยู่จะถูกออกจากระบบภายใน ~3 นาที')
-    : (isLao ? 'ເປີດການໃຊ້ງານພະນັກງານຄືນ?\n\nທຸກໄອດີເຂົ້າໄດ້ຕາມປົກກະຕິ' : 'เปิดการใช้งานพนักงานคืน?\n\nทุกไอดีเข้าได้ตามปกติ');
+    ? (isLao ? 'ປິດໄອດີນັບສະຕັອກ?\n\n• Ver1-25 / Count1-25 ລັອກອິນບໍ່ໄດ້\n• ໄອດີອື່ນເຂົ້າໄດ້ປົກກະຕິ\n• ຄົນທີ່ໃຊ້ຢູ່ຈະຖືກອອກພາຍໃນ ~3 ນາທີ' : 'ปิดไอดีนับสต๊อก?\n\n• Ver1-25 / Count1-25 ล็อกอินไม่ได้\n• ไอดีอื่นเข้าได้ปกติ\n• คนที่ใช้อยู่จะถูกออกภายใน ~3 นาที')
+    : (isLao ? 'ເປີດໄອດີນັບສະຕັອກຄືນ?\n\nVer1-25 / Count1-25 ເຂົ້າໄດ້ຕາມປົກກະຕິ' : 'เปิดไอดีนับสต๊อกคืน?\n\nVer1-25 / Count1-25 เข้าได้ตามปกติ');
   if (!confirm(msg)) return;
   const { error } = await sb.from('app_settings').upsert({ key: 'app_access_mode', value: off ? 'admin_only' : 'open', updated_at: new Date().toISOString(), updated_by: user.id }, { onConflict: 'key' });
   if (error) { showToast('Error: ' + error.message, 'error'); return; }
   _appAccessMode = off ? 'admin_only' : 'open';
   logActivity('toggle_app_access', _appAccessMode);
-  showToast(off ? (isLao ? '🔒 ປິດການໃຊ້ງານພະນັກງານແລ້ວ' : '🔒 ปิดการใช้งานพนักงานแล้ว') : (isLao ? '✅ ເປີດການໃຊ້ງານພະນັກງານແລ້ວ' : '✅ เปิดการใช้งานพนักงานแล้ว'), 'success');
+  showToast(off ? (isLao ? '🔒 ປິດໄອດີນັບສະຕັອກແລ້ວ' : '🔒 ปิดไอดีนับสต๊อกแล้ว') : (isLao ? '✅ ເປີດໄອດີນັບສະຕັອກແລ້ວ' : '✅ เปิดไอดีนับสต๊อกแล้ว'), 'success');
   goPage('settings');
 }
 window.appAccessSet = appAccessSet;
@@ -40261,14 +40263,14 @@ function renderSettingsPage() {
       <div style="display:flex;align-items:center;gap:10px;">
         <div style="font-size:24px;">${off ? '🔒' : '✅'}</div>
         <div style="flex:1;min-width:0;">
-          <div style="font-size:14px;font-weight:800;color:var(--slate-800);">${lang === 'lo' ? 'ການໃຊ້ງານຂອງພະນັກງານ' : 'การใช้งานของพนักงาน'}</div>
-          <div style="font-size:11px;font-weight:700;margin-top:3px;color:${off ? 'var(--rose-500)' : 'var(--emerald-600)'};">${off ? (lang === 'lo' ? 'ປິດຢູ່ — ເຂົ້າໄດ້ສະເພາະໄອດີ Admin' : 'ปิดอยู่ — เข้าได้เฉพาะไอดี Admin') : (lang === 'lo' ? 'ເປີດຢູ່ — ທຸກໄອດີເຂົ້າໄດ້ປົກກະຕິ' : 'เปิดอยู่ — ทุกไอดีเข้าได้ปกติ')}</div>
+          <div style="font-size:14px;font-weight:800;color:var(--slate-800);">${lang === 'lo' ? 'ໄອດີນັບສະຕັອກ (Ver1-25 / Count1-25)' : 'ไอดีนับสต๊อก (Ver1-25 / Count1-25)'}</div>
+          <div style="font-size:11px;font-weight:700;margin-top:3px;color:${off ? 'var(--rose-500)' : 'var(--emerald-600)'};">${off ? (lang === 'lo' ? 'ປິດຢູ່ — ໄອດີນັບສະຕັອກລັອກອິນບໍ່ໄດ້' : 'ปิดอยู่ — ไอดีนับสต๊อกล็อกอินไม่ได้') : (lang === 'lo' ? 'ເປີດຢູ່ — ໄອດີນັບສະຕັອກເຂົ້າໄດ້ປົກກະຕິ' : 'เปิดอยู่ — ไอดีนับสต๊อกเข้าได้ปกติ')}</div>
         </div>
         <button onclick="appAccessSet('${off ? 'open' : 'admin_only'}')" style="background:${off ? 'var(--emerald-500)' : 'var(--rose-500)'};color:white;border:none;border-radius:8px;padding:9px 14px;font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap;">
           ${off ? (lang === 'lo' ? 'ເປີດ' : 'เปิด') : (lang === 'lo' ? 'ປິດ' : 'ปิด')}
         </button>
       </div>
-      <div style="font-size:10px;color:var(--slate-500);margin-top:9px;line-height:1.5;">💡 ${lang === 'lo' ? 'ປິດ = ພະນັກງານທຸກຕຳແໜ່ງ (ລວມ SCC/BCS/IT) ລັອກອິນບໍ່ໄດ້ · ຄົນທີ່ໃຊ້ຢູ່ຖືກອອກພາຍໃນ ~3 ນາທີ' : 'ปิด = พนักงานทุกตำแหน่ง (รวม SCC/BCS/IT) ล็อกอินไม่ได้ · คนที่ใช้อยู่ถูกออกภายใน ~3 นาที'}</div>
+      <div style="font-size:10px;color:var(--slate-500);margin-top:9px;line-height:1.5;">💡 ${lang === 'lo' ? 'ປິດ = ສະເພາະ Ver1-25 / Count1-25 ລັອກອິນບໍ່ໄດ້ · ໄອດີອື່ນທຸກຕົວເຂົ້າໄດ້ປົກກະຕິ · ຄົນທີ່ໃຊ້ຢູ່ຖືກອອກພາຍໃນ ~3 ນາທີ' : 'ปิด = เฉพาะ Ver1-25 / Count1-25 ล็อกอินไม่ได้ · ไอดีอื่นทุกตัวเข้าได้ปกติ · คนที่ใช้อยู่ถูกออกภายใน ~3 นาที'}</div>
     </div>`; })() : ''}
 
     ${['admin', 'scc', 'bcs', 'it'].includes(user.role) ? `
